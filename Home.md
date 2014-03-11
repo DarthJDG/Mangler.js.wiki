@@ -1,6 +1,8 @@
+# Mangler.js documentation
+
 Mangler.js is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data. Read on for a brief introduction on installation and feature highlights, or jump right to the [[API reference]] page for all methods and properties.
 
-# Installation
+## Installation
 
 To use this library, all you need to do is download ```mangler.js``` from the repository, and reference it in you HTML header before any code that uses it.
 
@@ -12,7 +14,7 @@ To use this library, all you need to do is download ```mangler.js``` from the re
     </body>
     </html>
 
-# Usage
+## Usage
 
 The library will register the global ```Mangler()``` function, which is the main entry point of the library and is used to create a *mangler object* that is used to process your data. As well as a function, the ```Mangler``` global doubles as an object as well, containing a collection of useful *"static"* methods that don't need a *mangler object*.
 
@@ -33,7 +35,7 @@ The above command will yield the following in the browser's console:
 
 Note that ```.items``` is always an array, even if you pass only one object.
 
-# Adding items
+## Adding items
 
 As mentioned above, there are two commands to add items to a mangler object: ```.add()``` and ```.push()```. The difference between the two commands is in the handling of array parameters. The ```.add()``` method will add all items in the array separately, while ```.push()``` will add the array itself.
 
