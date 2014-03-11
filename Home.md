@@ -2,7 +2,7 @@
 
 ***DOCUMENTATION IS UNDER CONSTRUCTION, EXPECT LOTS OF MISSING PAGES!***
 
-Mangler.js is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data. Read on for a brief introduction on installation and feature highlights, or jump right to the **[[API reference]]** page for all methods and properties.
+Mangler.js is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data, while attempting to keep object references intact. Read on for a brief introduction on installation and feature highlights, or jump right to the **[[API reference]]** page for all methods and properties.
 
 ## Installation
 
