@@ -37,19 +37,19 @@ Removes an item.
 
 ## Utility functions
 
-**[[Mangler.clone(object)|Mangler.()]]**  
+**[[Mangler.clone(object)|Mangler.clone()]]**  
 Create a deep copy of an object or array.
 
-**[[Mangler.toCase(string, type)|Mangler.()]]**  
+**[[Mangler.toCase(string, type)|Mangler.toCase()]]**  
 Switch an identifier name between snake_case, camelCase and TitleCase.
 
-**[[Mangler.each(object, callback)|Mangler.()]]**  
+**[[Mangler.each(object, callback)|Mangler.each()]]**  
 Iterate through items of an object or array, calling a function for each element.
 
-**[[Mangler.explore(object, callback, path, state)|Mangler.()]]**  
+**[[Mangler.explore(object, callback, path, state)|Mangler.explore()]]**  
 Traverses all nested objects and arrays, calling a function for each key/value pair.
 
-**[[Mangler.merge(destination, source)|Mangler.()]]**  
+**[[Mangler.merge(destination, source)|Mangler.merge()]]**  
 Copies properties from one object to another.
 
 ## Miscellaneous
