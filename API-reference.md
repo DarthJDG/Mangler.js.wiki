@@ -12,7 +12,7 @@ An array of items contained in the mangler object.
 Adds one or more items.
 
 **[[.clone()]]**  
-Created a deep copy of the mangler object and all its items.
+Creates a deep copy of the mangler object and all its items.
 
 **[[.each(callback)|.each()]]**  
 Iterates through all items.
