@@ -40,7 +40,7 @@ Removes an item.
 **[[Mangler.clone(object)|Mangler.clone()]]**  
 Create a deep copy of an object or array.
 
-**[[Mangler.toCase(string, type)|Mangler.toCase()]]**  
+**[[Mangler.toCase(idname, type)|Mangler.toCase()]]**  
 Switch an identifier name between snake_case, camelCase and TitleCase.
 
 **[[Mangler.each(object, callback)|Mangler.each()]]**  
