@@ -25,3 +25,5 @@ In the following example, `a` and `b` mangler objects are identical:
 Outputs the following:
 
     [{ id: "001", name: "John Smith" }]
+
+To access the items contained in a mangler object, read the **[[.items[ ]|.items]]** array.
