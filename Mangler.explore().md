@@ -20,7 +20,7 @@ Nothing.
 
 ***
 
-This function is also used internally by many Mangler.js methods. It is identical to the **[[.explore()]]** mangler object method, but allows you to traverse any object.
+This function is also used internally by many Mangler.js methods. It is identical to the **[[.explore()]]** mangler object method, but allows you to traverse any object or array passed as the first `object` parameter.
 
 If we create a mangler object:
 
