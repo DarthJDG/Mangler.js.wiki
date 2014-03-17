@@ -149,3 +149,5 @@ To pass multiple filters, separate them with the `|` (pipe) character. Condition
 	[0].mobile_os[0]
 	[0].mobile_os[1]
 	[0].desktop_os[1].sub_os[1]
+
+Alternatively, you can also pass an **array of strings**, the filters above are equivalent to passing `['id', 'name']` and `['mobile_os[]', 'sub_os[1]']`.
