@@ -25,10 +25,21 @@ The list of words are then put together in the required case set by the `type` p
 
 #### Word detection in idname string
 
-If there are any underscores in `idname`, it will be treated as snake case. Otherwise, it will try to find word boundaries by looking at switches between numbers and uppercase and lowercase letters. This means that if you mix camel/title case with underscores, you camel/title case parts will be treated as a single word.
+Uses **[[Mangler.tokenize()]]** to break down the identifier name to a list of words. If there are any underscores in `idname`, it will be treated as snake case. Otherwise, it will try to find word boundaries by looking at switches between numbers and uppercase and lowercase letters. This means that if you mix camel/title case with underscores, your camel/title case parts will be treated as a single word.
 
 #### Conversion
 
 Conversions between `_`, `upper_` and `lower_` should be safe, as well as converting from any snake case to `camel` or `title`. If `idname` is an array, it will be properly converted to any case.
 
 Converting from `camel` and `title` might cause some problems when dealing with single letter words.
+
+#### Examples
+
+	Mangler.toCase('ALongIdentifierName');               // Returns: a_long_identifier_name
+	Mangler.toCase('ALongIdentifierName', '_');          // Returns: a_long_identifier_name
+	Mangler.toCase('ALongIdentifierName', 'camel');      // Returns: aLongIdentifierName
+	
+	Mangler.toCase('a_long_identifier_name', 'title');   // Returns: ALongIdentifierName
+	Mangler.toCase('a_long_identifier_name', 'upper_');  // Returns: A_LONG_IDENTIFIER_NAME
+	
+	Mangler.toCase('DontMess_WithTheSnake', 'lower_');   // Returns: dontmess_withthesnake

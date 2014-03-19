@@ -43,6 +43,9 @@ Create a deep copy of an object or array.
 **[[Mangler.toCase(idname, type)|Mangler.toCase()]]**  
 Switch an identifier name between snake_case, camelCase and TitleCase.
 
+**[[Mangler.tokenize(string)|Mangler.tokenize()]]**  
+Break down an identifier name to an array of words.
+
 **[[Mangler.each(object, callback)|Mangler.each()]]**  
 Iterate through items of an object or array, calling a function for each element.
 
