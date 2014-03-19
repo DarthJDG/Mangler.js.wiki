@@ -1,13 +1,13 @@
 Switch an identifier name between snake_case, camelCase and TitleCase.
 
-    Mangler.toCase(idname, type)
+    Mangler.toCase(idname[, type])
 
 **idname**
 > String with the identifier name to convert, or an array of words.
 
 **type**
-> The type of case to convert `idname` to:
-> - `'_'`: snake_case
+> *Optional.* The type of case to convert `idname` to:
+> - `'_'`: snake_case (default)
 > - `'upper_'`: SNAKE_CASE uppercased
 > - `'lower_'`: snake_case lowercased
 > - `'camel'`: camelCase
