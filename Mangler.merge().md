@@ -30,5 +30,5 @@ Note that `Mangler.merge()` does not create a deep copy of the `source` object, 
 
 Output:
 
-	{ firstname: "James", lastname: "Bond", role: "Secret Agent" }
-	{ firstname: "James", role: "Secret Agent" }
+	{ firstname: 'James', lastname: 'Bond', role: 'Secret Agent' }
+	{ firstname: 'James', role: 'Secret Agent' }

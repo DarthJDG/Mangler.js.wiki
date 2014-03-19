@@ -6,11 +6,14 @@ Mangler.js is a JavaScript library to transform, restructure, query, index and e
 
 To use this library, all you need to do is download `mangler.js` from the repository, and reference it in your HTML header before any code that uses it.
 
+	<!DOCTYPE html>
     <html>
     <head>
         <script src="mangler.js"></script>
+		<!-- include other scripts using mangler.js -->
     </head>
     <body>
+		<!-- content -->
     </body>
     </html>
 
@@ -22,7 +25,7 @@ Calling `Mangler()` without a parameter will return an empty mangler object, whi
 
 More often than not however, you'll want to pass your object directly to `Mangler()` to fill it with data right away:
 
-    var data = { id: "001", name: "John Smith" };
+    var data = { id: '001', name: 'John Smith' };
     var m = Mangler(data);
 
 To access you data contained in a mangler object, read its **[[.items[ ]|.items]]** property.
@@ -31,7 +34,7 @@ To access you data contained in a mangler object, read its **[[.items[ ]|.items]
 
 The above command will yield the following in the browser's console:
 
-    [{ id: "001", name: "John Smith" }]
+    [{ id: '001', name: 'John Smith' }]
 
 Note that `.items` is always an array, even if you pass only a single object.
 
@@ -39,8 +42,8 @@ Note that `.items` is always an array, even if you pass only a single object.
 
 As mentioned above, there are two commands to add items to a mangler object: **[[.add()]]** and **[[.push()]]**. The difference between the two commands is in the handling of array parameters. The `.add()` method will add all items in the array separately, while `.push()` will add the array itself.
 
-    var data1 = ["A", "B", "C"];
-    var data2 = ["D", "E", "F"];
+    var data1 = ['A', 'B', 'C'];
+    var data2 = ['D', 'E', 'F'];
     
     var m;
     
@@ -52,8 +55,8 @@ As mentioned above, there are two commands to add items to a mangler object: **[
 
 The above code will output the following:
 
-    ["A", "B", "C", "D", "E", "F"]
-    [["A", "B", "C"], ["D", "E", "F"]]
+    ['A', 'B', 'C', 'D', 'E', 'F']
+    [['A', 'B', 'C'], ['D', 'E', 'F']]
 
 Most methods use `.add()` internally by default, including the main **[[Mangler()]]** function, but where it's needed you'll be able to change this behaviour with optional parameters per method call.
 

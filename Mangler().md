@@ -15,7 +15,7 @@ If called without parameters or an empty array, an empty mangler object will be 
 
 In the following example, `a` and `b` mangler objects are identical:
 
-    var data = { id: "001", name: "John Smith" };
+    var data = { id: '001', name: 'John Smith' };
     
     var a = Mangler(data);
     var b = Mangler().add(data);
@@ -24,6 +24,6 @@ In the following example, `a` and `b` mangler objects are identical:
 
 Outputs the following:
 
-    [{ id: "001", name: "John Smith" }]
+    [{ id: '001', name: 'John Smith' }]
 
 To access the items contained in a mangler object, read the **[[.items[ ]|.items]]** array.

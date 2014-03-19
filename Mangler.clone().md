@@ -23,5 +23,5 @@ The `Mangler.clone()` function traverses all **arrays** and **objects** passed a
 
 Outputs the following:
 
-    { firstname: "Fred", lastname: "Smith" }
-    { firstname: "John", lastname: "Smith" }
+    { firstname: 'Fred', lastname: 'Smith' }
+    { firstname: 'John', lastname: 'Smith' }
