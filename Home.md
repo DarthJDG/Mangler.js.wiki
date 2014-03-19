@@ -59,7 +59,7 @@ Most methods use `.add()` internally by default, including the main **[[Mangler(
 
 ## Further examples
 
-This is only a brief introduction. For more advanced features, explore the methods and functions on the [[API reference]] page, or have a look at the highlighted features below:
+This is only a brief introduction. For more advanced features, explore the methods and functions on the **[[API reference]]** page, or have a look at the highlighted features below:
 
 **[[.explore(callback, path, state)|.explore()]]**  
 Traverses all objects and arrays.
