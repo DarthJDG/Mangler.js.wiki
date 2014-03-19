@@ -45,7 +45,7 @@ As `m.items` is processed, the following path strings are generated for each key
 
 Note that path strings are generated relative to the `.items` array. Filters are transformed into a regular expression and tested against the **end** of these strings to decide the outcome of the operation. The following is a list of selectors that you can use to filter the data.
 
-#### Property selector
+### Property selector
 
 The simplest selector, matches a property name. The filter `'name'` will match the following items:
 
@@ -58,7 +58,7 @@ The simplest selector, matches a property name. The filter `'name'` will match t
 
 If only matches whole property names, for example `'name'` would not match `firstname`.
 
-#### Array selector
+### Array selector
 
 An empty array selector can be used to match all items in an array. While `'mobile_os'` matches the whole array, `'mobile_os[]'` matches all items within the array:
 
@@ -74,9 +74,9 @@ To match all mobile OS names, include add a property selector to the end: `'mobi
 	[0].mobile_os[0].name
 	[0].mobile_os[1].name
 
-#### Wildcards
+### Wildcards
 
-##### Sub-string wildcard
+#### Sub-string wildcard
 
 To match exactly one property with any name, use the `?` wildcard character.
 
@@ -107,7 +107,7 @@ You can also use `?` to match **partial property names**.
 
 The `name` property is matched by either `'?me'`, `'na?'` or `'n?e'`.
 
-##### Multi-level wildcard
+#### Multi-level wildcard
 
 The wildcard `.*` will match of zero or more levels of array or property references. Use it to match items only within the sub-tree of matching parents. The filter `'desktop_os.*.name'` will match the following:
 
@@ -125,7 +125,7 @@ Prefixing with the multi-level wildcard matches direct properties as well, `'des
 	[0].desktop_os[1](.sub_os[0]).name
 	[0].desktop_os[1](.sub_os[1]).name
 
-#### Passing multiple filters
+### Passing multiple filters
 
 To pass multiple filters, separate them with the `|` (pipe) character. Conditions will be met if any of the listed filter matches.
 
