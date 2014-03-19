@@ -26,4 +26,4 @@ Outputs the following:
 
     [{ id: '001', name: 'John Smith' }]
 
-To access the items contained in a mangler object, read the **[[.items[ ]|.items]]** array.
+To access the items contained in a mangler object, read the **[[.items[ ]|.items]]** array. Note that even if only a single item is added, `.items` will still be an array of one.
