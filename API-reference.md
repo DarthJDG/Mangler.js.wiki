@@ -40,20 +40,29 @@ Removes an item.
 **[[Mangler.clone(object)|Mangler.clone()]]**  
 Create a deep copy of an object or array.
 
-**[[Mangler.toCase(idname, type)|Mangler.toCase()]]**  
-Switch an identifier name between snake_case, camelCase and TitleCase.
-
-**[[Mangler.tokenize(string)|Mangler.tokenize()]]**  
-Break down an identifier name to an array of words.
-
 **[[Mangler.each(object, callback)|Mangler.each()]]**  
 Iterate through items of an object or array, calling a function for each element.
 
 **[[Mangler.explore(object, callback, path, state)|Mangler.explore()]]**  
 Traverses all nested objects and arrays, calling a function for each key/value pair.
 
+**[[Mangler.isArray(parameter)|Mangler.isArray()]]**  
+Checks whether parameter is an array.
+
+**[[Mangler.isFunction(parameter)|Mangler.isFunction()]]**  
+Checks whether parameter is a function.
+
+**[[Mangler.isObject(parameter)|Mangler.isObject()]]**  
+Checks whether parameter is an object literal.
+
 **[[Mangler.merge(destination, source)|Mangler.merge()]]**  
 Copies properties from one object to another.
+
+**[[Mangler.toCase(idname, type)|Mangler.toCase()]]**  
+Switch an identifier name between snake_case, camelCase and TitleCase.
+
+**[[Mangler.tokenize(string)|Mangler.tokenize()]]**  
+Break down an identifier name to an array of words.
 
 ## Miscellaneous
 
