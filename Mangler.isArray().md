@@ -1,6 +1,6 @@
 Checks whether parameter is an array.
 
-    .isArray(parameter)
+    Mangler.isArray(parameter)
 
 **parameter**
 > Any literal, variable or object property to check.
