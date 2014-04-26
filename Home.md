@@ -28,7 +28,7 @@ More often than not however, you'll want to pass your object directly to `Mangle
     var data = { id: '001', name: 'John Smith' };
     var m = Mangler(data);
 
-To access you data contained in a mangler object, read its **[[.items[ ]|.items]]** property.
+To access your data contained in a mangler object, read its **[[.items[ ]|.items]]** property.
 
     console.log(m.items);
 
