@@ -46,6 +46,9 @@ Iterate through items of an object or array, calling a function for each element
 **[[Mangler.explore(object, callback, path, state)|Mangler.explore()]]**  
 Traverses all nested objects and arrays, calling a function for each key/value pair.
 
+**[[Mangler.getType(object)|Mangler.getType()]]**  
+Returns the type of an object as a string.
+
 **[[Mangler.isArray(parameter)|Mangler.isArray()]]**  
 Checks whether parameter is an array.
 
