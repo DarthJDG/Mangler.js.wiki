@@ -17,3 +17,9 @@ Nothing.
 If you pass an **array** as the `object` parameter, the `callback` function will be called once for each element, with the array index as `key`, and the element as the `value`.
 
 If you pass an **object**, `callback` will be called once for each object property, with the property name as `key`, and the property value as `value`.
+
+#### Iterating through other objects
+
+By default javascript typed arrays are treated as a single non-iteratable object. To enable iterating through native typed arrays, see the **[[Mangler-natives]]** module.
+
+Mangler.js can also be extended to be able to iterate through any kind of object, including your own. To see how to register your own object types and how it affects other Mangler.js methods, see **[[Mangler.registerType()]]**.

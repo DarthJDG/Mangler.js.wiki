@@ -11,7 +11,7 @@ Returns a deep copy of `object`.
 
 ***
 
-The `Mangler.clone()` function traverses all **arrays** and **objects** passed as the `object` parameter and creates copies of them. The returned object will be identical to the one that's passed, but no references will point to the original data.
+The `Mangler.clone()` function attempts to create a deep copy of anything that's passed as the `object` parameter. The returned object will be identical to the one that's passed, but no references will point to the original data.
 
     var data = { firstname: 'John', lastname: 'Smith' };
     var clone = Mangler.clone(data);
@@ -25,3 +25,11 @@ Outputs the following:
 
     { firstname: 'Fred', lastname: 'Smith' }
     { firstname: 'John', lastname: 'Smith' }
+
+#### Cloning object instances
+
+By default, Mangler.js can only clone simple arrays, object literals, mangler objects and `Date` objects. If it encounters an object instance of a type that it doesn't recognise, its reference will be passed to the clone as is, pointing to the original object.
+
+To add cloning support for all native javascript objects and typed arrays, see the **[[Mangler-natives]]** module.
+
+To teach Mangler.js how to clone other objects, you can register handler functions for other object types. See **[[Mangler.registerType()]]** for more details.
