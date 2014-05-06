@@ -61,6 +61,9 @@ Checks whether parameter is an object literal.
 **[[Mangler.merge(destination, source)|Mangler.merge()]]**  
 Copies properties from one object to another.
 
+**[[Mangler.registerType(type, handler)|Mangler.registerType()]]**  
+Register handler functions for typed object instances.
+
 **[[Mangler.toCase(idname, type)|Mangler.toCase()]]**  
 Switch an identifier name between snake_case, camelCase and TitleCase.
 
