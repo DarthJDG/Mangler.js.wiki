@@ -1,24 +1,27 @@
 Register handler functions for typed object instances.
 
-    Mangler.registerType(type, handler)
+    Mangler.registerType(type, options)
 
 **type**
 > A string with the type of object to register. Constructor name, as returned by **[[Mangler.getType()]]**.
 
-**handler**
+**options**
 > An object of handler functions to register.
 
 ### Returns
 
 Nothing.
 
-### Handler object
+### Options
+
+**$constructor**
+> The constructor function for the object. Used in conjunction with the `clone` value of `'constructor'`.
 
 **clone**
-> A function that clones the passed object of the specified type and returns the clone. Parameters: `function(object)`.
+> A function that clones the passed object of the specified type and returns the clone. Parameters: `function(object)`. Can have the value of `true` if object implements a standard `.clone()` method. Can have the value of `'contructor'` if the object has a copy-constructor.
 
 **each**
-> A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`.
+> A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Can have the value of `true` if object implements a standard `.each()` method.
 
 ***
 
@@ -71,6 +74,10 @@ To teach Mangler.js how to clone `MyObject`, register a handler for it:
 	});
 
 If you register the `MyObject` type before cloning `a` in the above example, `b` will be a perfect clone, and changes to `b.my.data` won't change `a.my.data`. You can also see that you can use **[[Mangler.clone()]]** inside the handler as well to clone anything contained in your object, which would be necessary it you'd pass objects to `data`, not just simple strings as in the example.
+
+If the object has a standard `.clone()` method, the option can be set to `true`. In this case it is expected that `object.clone()` returns a deep copy of itself.
+
+If the object has a copy-constructor, the option can be set to the string `'constructor'`, and the constructor function itself has to be passed in the `$constructor` parameter. In this case it is expected that `new $constructor(object)` returns a deep copy of the object.
 
 #### Each
 
@@ -160,6 +167,8 @@ And this is what the above handlers would do:
 	// 1 = 'B'
 	// 2 = 'C'
 	// 3 = 'D'
+
+If the object has a standard `.each()` method, the option can be set to `true`. In this case it is expected that `object.each(callback)` iterated through the object and calls the `callback` function with the parameters `(key, value)`.
 
 #### Methods affected by an each handler
 
