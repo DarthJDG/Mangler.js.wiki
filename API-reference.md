@@ -61,7 +61,10 @@ Checks whether parameter is an object literal.
 **[[Mangler.merge(destination, source)|Mangler.merge()]]**  
 Copies properties from one object to another.
 
-**[[Mangler.registerType(type, handler)|Mangler.registerType()]]**  
+**[[Mangler.mergeType(type, options)|Mangler.mergeType()]]**  
+Merge handler bindings to add/remove features.
+
+**[[Mangler.registerType(type, options)|Mangler.registerType()]]**  
 Register handler functions for typed object instances.
 
 **[[Mangler.toCase(idname, type)|Mangler.toCase()]]**  

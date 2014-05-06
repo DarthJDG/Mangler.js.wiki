@@ -33,6 +33,8 @@ If you're using other native object types or typed arrays, see the **[[Mangler-n
 
 To enable Manger.js to process your own objects, read on.
 
+This method will replace all handler bindings for the specified type. To add/remove features of an existing registration, use **[[Mangler.mergeType()]]**.
+
 #### Clone
 
 When cloning an object, Mangler.js processes it recursively and creates a deep copy of all sub-objects found. When it encounters an object it doesn't recognise, it will pass the original object reference to the cloned object.
