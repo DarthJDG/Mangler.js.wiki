@@ -1,6 +1,6 @@
 Merge handler bindings to add/remove features.
 
-    Mangler.registerType(type, options)
+    Mangler.mergeType(type, options)
 
 **type**
 > A string with the type of object to change. Constructor name, as returned by **[[Mangler.getType()]]**.
