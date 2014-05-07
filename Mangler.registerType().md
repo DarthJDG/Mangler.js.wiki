@@ -15,13 +15,13 @@ Nothing.
 ### Options
 
 **$constructor**
-> The constructor function for the object. Used in conjunction with the `clone` value of `'constructor'`.
+> The constructor function for the object. *Optional*, unless `clone` is set to `'constructor'`.
 
 **clone**
-> A function that clones the passed object of the specified type and returns the clone. Parameters: `function(object)`. Can have the value of `true` if object implements a standard `.clone()` method. Can have the value of `'contructor'` if the object has a copy-constructor.
+> *Optional.* A function that clones the passed object of the specified type and returns the clone. Parameters: `function(object)`. Can have the value of `true` if object implements a standard `.clone()` method. Can have the value of `'contructor'` if the object has a copy-constructor.
 
 **each**
-> A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Can have the value of `true` if object implements a standard `.each()` method.
+> *Optional.* A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Can have the value of `true` if object implements a standard `.each()` method.
 
 ***
 
