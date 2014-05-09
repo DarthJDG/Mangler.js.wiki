@@ -21,7 +21,7 @@ Nothing.
 > *Optional.* A function that clones the passed object of the specified type and returns the clone. Parameters: `function(object)`. Can have the value of `true` if object implements a standard `.clone()` method. Can have the value of `'contructor'` if the object has a copy-constructor.
 
 **each**
-> *Optional.* A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Can have the value of `true` if object implements a standard `.each()` method.
+> *Optional.* A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Can have the value of `true` if object implements a standard `.each()` method. Can have the value of `'array'` if object is array-like.
 
 ***
 
@@ -171,6 +171,8 @@ And this is what the above handlers would do:
 	// 3 = 'D'
 
 If the object has a standard `.each()` method, the option can be set to `true`. In this case it is expected that `object.each(callback)` iterated through the object and calls the `callback` function with the parameters `(key, value)`.
+
+The option can also be `'array'` if object is array-like. It must have a `length` parameter, and its items must be accessible via reading `object[index]` directly.
 
 #### Methods affected by an each handler
 
