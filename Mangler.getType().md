@@ -14,13 +14,14 @@ This function supports native javascript objects as well as user-defined types.
 
 - If the parameter is **null**, it returns `'null'` as a string.
 - If the parameter is **undefined**, it returns `'undefined'`.
+- If the parameter is a **function**, it returns `'function'`.
 - If the parameter is a **primitive value**, it returns `'$value'`.
 - If the parameter is an **object instance**, it returns the constructor's name. If the object was created from an anonymous function, it returns `'$unknown'`.
 
 	Mangler.getType([]);               // Returns: 'Array'
 	Mangler.getType(Mangler());        // Returns: 'ManglerObject'
 	Mangler.getType({});               // Returns: 'Object'
-	Mangler.getType(function() {});    // Returns: 'Function'
+	Mangler.getType(function() {});    // Returns: 'function'
 	Mangler.getType(null);             // Returns: 'null'
 	Mangler.getType(5);                // Returns: '$value'
 	
