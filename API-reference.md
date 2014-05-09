@@ -58,9 +58,6 @@ Returns the type of an object as a string.
 **[[Mangler.isArray(parameter)|Mangler.isArray()]]**  
 Checks whether parameter is an array.
 
-**[[Mangler.isFunction(parameter)|Mangler.isFunction()]]**  
-Checks whether parameter is a function.
-
 **[[Mangler.isObject(parameter)|Mangler.isObject()]]**  
 Checks whether parameter is an object literal.
 
