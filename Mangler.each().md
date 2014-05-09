@@ -18,6 +18,8 @@ If you pass an **array** as the `object` parameter, the `callback` function will
 
 If you pass an **object**, `callback` will be called once for each object property, with the property name as `key`, and the property value as `value`.
 
+In any case, iteration can be stopped from the `callback` function by returning `false`.
+
 #### Iterating through other objects
 
 By default javascript typed arrays are treated as a single non-iteratable object. To enable iterating through native typed arrays, see the **[[Mangler-natives]]** module.

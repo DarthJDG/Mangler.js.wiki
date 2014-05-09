@@ -21,7 +21,7 @@ Nothing.
 > *Optional.* A function that clones the passed object of the specified type and returns the clone. Parameters: `function(object)`. Can have the value of `true` if object implements a standard `.clone()` method. Can have the value of `'contructor'` if the object has a copy-constructor.
 
 **each**
-> *Optional.* A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Can have the value of `true` if object implements a standard `.each()` method. Can have the value of `'array'` if object is array-like.
+> *Optional.* A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Implementation must stop the iteration if the callback function returns `false`. Can have the value of `true` if object implements a standard `.each()` method. Can have the value of `'array'` if object is array-like.
 
 ***
 
@@ -83,7 +83,7 @@ If the object has a copy-constructor, the option can be set to the string `'cons
 
 #### Each
 
-You can register an `each` handler to enable **[[Mangler.each()]]** to iterate through object instances. It's up to you which part of your object you want to expose through `each`, just make sure to call the callback function once for each visible item.
+You can register an `each` handler to enable **[[Mangler.each()]]** to iterate through object instances. It's up to you which part of your object you want to expose through `each`, just make sure to call the callback function once for each visible item, and stop the iteration if callback returns `false`.
 
 Let's create a simple object store which stores items in groups, and add some items to it:
 
@@ -124,7 +124,8 @@ Calling `Mangler.each()` on the item without registering its type would just ign
 	var groupHandler = {
 		each: function(obj, callback) {
 			Mangler.each(obj.groups, function(groupName, itemsArray) {
-				callback(groupName, itemsArray);
+				// Pass on callback return value to stop if needed
+				return callback(groupName, itemsArray);
 			});
 		}
 	};
@@ -132,12 +133,15 @@ Calling `Mangler.each()` on the item without registering its type would just ign
 	// All items as a single array
 	var itemHandler = {
 		each: function(obj, callback) {
-			var i = 0;
+			var ret, i = 0;
 			
 			Mangler.each(obj.groups, function(groupName, itemsArray) {
 				Mangler.each(itemsArray, function(key, item) {
-					callback(i++, item);
+					// Bubble up return value to stop if needed
+					ret = callback(i++, item);
+					return ret;
 				});
+				return ret;
 			});
 		}
 	};
