@@ -14,7 +14,7 @@ Returns a reference to `destination`.
 
 ***
 
-Copies all top-level properties of `source` object into `destination`. The `source` object will not be modified in any way. If a property with the same name already exists in `destination`, it will be overwritten by the one in `source`.
+Copies all top-level properties of `source` object into `destination`. The `source` object will not be modified in any way. If a property with the same name already exists in `destination`, it will be overwritten.
 
 Note that `Mangler.merge()` does not create a deep copy of the `source` object, e.g. if you copy a property `.prop` with an object reference, then both `source.prop` and `destination.prop` will reference the same object. To create a deep copy, see **[[Mangler.clone()]]**.
 

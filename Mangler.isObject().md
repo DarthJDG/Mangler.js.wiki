@@ -3,7 +3,7 @@ Checks whether parameter is an object literal.
     Mangler.isObject(parameter)
 
 **parameter**
-> Any literal, variable or object property to check.
+> Any value, variable or object to check.
 
 ### Returns
 
