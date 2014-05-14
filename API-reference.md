@@ -55,6 +55,9 @@ Returns the cloning function for an object.
 **[[Mangler.getIterator(object)|Mangler.getIterator()]]**  
 Returns the iterator function for an object.
 
+**[[Mangler.getGetter(object)|Mangler.getGetter()]]**  
+Returns the getter function for an object.
+
 **[[Mangler.getType(object)|Mangler.getType()]]**  
 Returns the type of an object as a string.
 

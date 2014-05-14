@@ -27,3 +27,5 @@ The above example is identical to:
 To check whether an object type is iterable:
 
 	var isIterable = !!Mangler.getIterator('Date');     // false
+
+For supported object types and to add support for other objects, see **[[Mangler.registerType()]]**.

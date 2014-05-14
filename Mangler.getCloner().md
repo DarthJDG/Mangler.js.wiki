@@ -28,3 +28,5 @@ The above example is identical to:
 To check whether an object type is clonable:
 
 	var isClonable = !!Mangler.getCloner('Date');     // true
+
+For supported object types and to add support for other objects, see **[[Mangler.registerType()]]**.

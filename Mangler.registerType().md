@@ -23,6 +23,9 @@ Nothing.
 **each**
 > *Optional.* A function that iterates through the items of the passed object of the specified type and calls a callback function. Parameters: `function(object, callback)`. Callback parameters: `function(key, value)`. Implementation must stop the iteration if the callback function returns `false`. Can have the value of `true` if object implements a standard `.each()` method. Can have the value of `'array'` if object is array-like.
 
+**get**
+> *Optional.* A function that gets and returns an item from the passed object with a specified index or key. Parameters: `function(object, key)`. Can have the value of `true` if object implements a standard `.get()` method. Can have the value of `'array'` if the object is array-like.
+
 ***
 
 By default Mangler.js can only recognise primitive javascript object types. While it is enough to handle object literals and JSON responses, it's quite limiting when it comes to typed objects. By registering handler functions for other object types, you can teach Mangler.js what to do when it encounters certain object instances.
