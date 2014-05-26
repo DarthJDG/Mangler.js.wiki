@@ -26,8 +26,8 @@ Extract parts of your data with path filters.
 **[[.flatten(options)|.flatten()]]**  
 Flatten top-level objects by importing the properties of all nested objects.
 
-**[[.get(param)|.get()]]**  
-Returns the item with the given index or test expression.
+**[[.get(index)|.get()]]**  
+Returns the item with the given index.
 
 **[[.index(generator)|.index()]]**  
 Builds a lookup object from the items array, using an object property or a custom key generator.
