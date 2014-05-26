@@ -10,6 +10,10 @@ To use this library, all you need to do is download `mangler.js` from the reposi
     <html>
     <head>
         <script src="mangler.js"></script>
+		
+		<!-- include optional mangler.js modules -->
+        <script src="mangler-natives.js"></script>
+		
 		<!-- include other scripts using mangler.js -->
     </head>
     <body>
@@ -17,30 +21,15 @@ To use this library, all you need to do is download `mangler.js` from the reposi
     </body>
     </html>
 
-## Usage
+## Basics
 
-The library will register the global **[[Mangler()]]** function, which is the main entry point of the library and is used to create a **mangler object** that is used to process your data. As well as a function, the `Mangler` global doubles as an object as well, containing a collection of useful *"static"* utility functions that don't need a *mangler object*.
+The library will register the `Mangler` global. It is an object that contains the library's **mangler functions** that are used to manipulate your data. It also doubles as the **[[Mangler()]]** function, which creates and returns a **mangler object**.
 
-Calling `Mangler()` without a parameter will return an empty mangler object, which you can manually put items into via the **[[.add()]]** and **[[.push()]]** methods. Most methods of a mangler object will return a reference to itself, making it easy to chain commands together.
-
-More often than not however, you'll want to pass your object directly to `Mangler()` to fill it with data right away:
-
-    var data = { id: '001', name: 'John Smith' };
-    var m = Mangler(data);
-
-To access your data contained in a mangler object, read its **[[.items[ ]|.items]]** property.
-
-    console.log(m.items);
-
-The above command will yield the following in the browser's console:
-
-    [{ id: '001', name: 'John Smith' }]
-
-Note that `.items` is always an array, even if you pass only a single object.
+The **mangler object** is mostly just an item container which stores data in its **[[.items[ ]|.items]]** array property, which is a standard javascript array that is publicly accessible and can be manipulated directly. Most **mangler object methods** are just wrappers around the **mangler functions** using `.items` as input and/or output. Many functions return a reference to the mangler object itself for conveniently chaining multiple operations on the same data set.
 
 ## Adding items
 
-As mentioned above, there are two commands to add items to a mangler object: **[[.add()]]** and **[[.push()]]**. The difference between the two commands is in the handling of array parameters. The `.add()` method will add all items in the array separately, while `.push()` will add the array itself.
+Calling `Mangler()` without a parameter will return an empty mangler object, which you can manually put items into via the **[[.add()]]** and **[[.push()]]** methods. The difference between them is when called with an array parameter, `.add()` will add all items in the array separately, while `.push()` will add the array itself.
 
     var data1 = ['A', 'B', 'C'];
     var data2 = ['D', 'E', 'F'];
@@ -58,7 +47,7 @@ The above code will output the following:
     ['A', 'B', 'C', 'D', 'E', 'F']
     [['A', 'B', 'C'], ['D', 'E', 'F']]
 
-Most methods use `.add()` internally by default, including the main **[[Mangler()]]** function, but where it's needed you'll be able to change this behaviour with optional parameters per method call.
+Calling `Mangler()` with any parameter will automatically add those items to the collection with `.add()`.
 
 ## Further examples
 
