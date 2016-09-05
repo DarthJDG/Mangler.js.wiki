@@ -13,20 +13,22 @@
 
 To use this library, all you need to do is download `mangler.js` from the repository, and reference it in your HTML header before any code that uses it.
 
-	<!DOCTYPE html>
-    <html>
-    <head>
-        <script src="mangler.js"></script>
+``` html
+<!DOCTYPE html>
+<html>
+<head>
+	<script src="mangler.js"></script>
 
-		<!-- include optional mangler.js modules -->
-        <script src="mangler-natives.js"></script>
+	<!-- include optional mangler.js modules -->
+	<script src="mangler-natives.js"></script>
 
-		<!-- include other scripts using mangler.js -->
-    </head>
-    <body>
-		<!-- content -->
-    </body>
-    </html>
+	<!-- include other scripts using mangler.js -->
+</head>
+<body>
+	<!-- content -->
+</body>
+</html>
+```
 	
 ## Example
 
@@ -41,11 +43,11 @@ data = [
 
 m = Mangler(data);
 
-// Get an array of names
+// Get a list of names
 list = m.extract('name');
 
 // Find the first person whose name starts with J and with a score above 50
-jack = m.findOne({ name: /^J/, score: { $gt: 50 } });
+jack = m.first({ name: /^J/, score: { $gt: 50 } });
 
 // Calculate the average score by team
 results = m.aggregate('avg', { value: 'score', group: 'team' });
@@ -60,4 +62,4 @@ results = {
 
 ## Learning Mangler.js
 
-The next sections will walk you through the basic features of the library. For more thorough examples, have a look at the individual functions and methods in [API reference](API_Reference).
+The next sections will walk you through the basic features of the library. For more thorough examples, have a look at the individual functions and methods in [[API reference]].

@@ -39,7 +39,7 @@ stock = [
 ];
 
 // Find cherries by ID and return object
-cherry = Mangler(stock).findOne({ id: 1003 });
+cherry = Mangler(stock).first({ id: 1003 });
 
 // Find all red fruit and put them in an array
 red_fruit = Mangler.find(stock, { tags: ['red', 'fruit'] });
@@ -60,10 +60,10 @@ Utility functions for testing items contained in **any iterable object**, such a
  - `Mangler.last(<iterable>, <test>)` returns the last item of `<iterable>` that passes the `<test>`.
 
 On a mangler object `m = Mangler(data)`, you can use the following methods:
- - `m.find(<test>)` returns an array of all items in the mangler object that passes the `<test>`.
- - `m.findOne(<test>)` returns the first item of the mangler object that passes the `<test>`.
- - `m.first(<test>)` same as `findOne` above.
- - `m.last(<test>)` returns the last item of the mangler object that passes the `<test>`.
+ - `m.find(<test>)` returns a new mangler object with all items that passes the `<test>`.
+ - `m.findOne(<test>)` returns a new mangler object with only the first item that passes the `<test>`.
+ - `m.first(<test>)` returns the first item that passes the `<test>`.
+ - `m.last(<test>)` returns the last item that passes the `<test>`.
  - `m.filter(<test>)` removes all items from the mangler object that doesn't pass the `<test>` and returns a reference to the mangler object itself for method chaining.
 
 ## Test expression

@@ -23,7 +23,7 @@ Mangler.each(array, function(index, item) {
 
 ### Objects
 
-The callback function is called for each of the object's own properties, passing the parameters `(property_name, value)`. Due to JavaScript quirks, the exact order of property enumeration cannot be guaranteed.
+The callback function is called for each of the object's own properties, passing the parameters `(property_name, value)`. Due to the JavaScript language specifications, the exact order of property enumeration cannot be guaranteed.
 
 ``` js
 sum = 0;
@@ -67,23 +67,24 @@ The list of `<iterable>` objects can be expanded by registering custom handler f
 With the `.explore()` function, you can recursively iterate all iterable objects and their iterable children. Returning `false` from the callback function will not break the iteration, but it will prevent recursive processing of the current iterable value, continuing with its sibling, skipping its children.
 
 ``` js
-Mangler.explore(iterable, callback[, path[, state]])
+Mangler.explore(iterable, callback[, state])
 ```
 
  - `iterable` is the root object to start from
  - `callback` is the function to call for all values found
- - `path` is an optional prefix to the callback's `path` parameter
- - `state` is an optional object to pass to the callback function
+ - `state` is an optional `<object>` to initialise the callback's parameter
  
 Callback signature:
 
 ``` js
-function(key, value, path[, state])
+function(key, value[, state])
 ```
 
  - `key` and `value` is the same as the standard iterator's
- - `path` is a string containing the path of the current value's parent from the root of the iteration
- - `state` is an optional parameter passed through the hierarchy, can only be used if initialised by the `.explore()` call
+ - `state` is an `<object>` containing information about the current step:
+   - `state.$path` is a string describing the `value`'s path from the root
+   - `state.$parent` is the parent object containing the `key/value` pair
+   - `state.$parentPath` is a string with the parent's path from the root
 
 Given the following code...
  
@@ -97,21 +98,23 @@ data = [
 	}
 ];
 
-Mangler.explore(data, callback, 'root');
+Mangler.explore(data, callback);
 ```
 
 it will result in the following calls to the callback function:
 
 ``` js
-callback(0,          { child: ... },             'root');
-callback('child',    { one: 1 },                 'root[0]');
-callback('one',      1,                          'root[0].child');
-callback(1,          { children: ... },          'root');
-callback('children', [{ two: 2 }, { three: 3 }], 'root[1]');
-callback(0,          { two: 2 },                 'root[1].children');
-callback('two',      2,                          'root[1].children[0]');
-callback(1,          { three: 3 },               'root[1].children');
-callback('three',    3,                          'root[1].children[1]');
+// key        value                         state.$path
+
+0             { child: ... }                '[0]'
+'child'       { one: 1 }                    '[0].child'
+'one'         1                             '[0].child.one'
+1             { children: ... }             '[1]'
+'children'    [{ two: 2 }, { three: 3 }]    '[1].children'
+0             { two: 2 }                    '[1].children[0]'
+'two'         2                             '[1].children[0].two'
+1             { three: 3 }                  '[1].children[1]'
+'three'       3                             '[1].children[1].three'
 ```
 
 For more examples, look at `.explore()` in the API reference.

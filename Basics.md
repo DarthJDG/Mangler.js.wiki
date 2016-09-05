@@ -6,24 +6,17 @@ The next sections will cover the functions and methods, this section simply expl
 
 ## Adding items
 
-Calling `Mangler()` without a parameter will return an empty `<mangler>` object, which you can put items into via the `.add()` and `.push()` methods. The only difference between them is when called with an array parameter, `.add()` will add all items in the array separately, while `.push()` will add the array itself.
+Calling `Mangler()` without a parameter will return an empty `<mangler>` object, which you can put items into via the `.add()` and `.push()` methods. The only difference between them is when called with array parameters, `.add()` will add all items in the arrays separately, while `.push()` will add the arrays themselves.
 
 ``` js
 data1 = ['A', 'B', 'C'];
 data2 = ['D', 'E', 'F'];
 
-m = Mangler().add(data1).add(data2);
-console.log(m.items);
+m = Mangler().add(data1, data2);
+// m.items = ['A', 'B', 'C', 'D', 'E', 'F']
 
-m = Mangler().push(data1).push(data2);
-console.log(m.items);
-```
-
-The above code will output the following:
-
-``` js
-['A', 'B', 'C', 'D', 'E', 'F']
-[['A', 'B', 'C'], ['D', 'E', 'F']]
+m = Mangler().push(data1, data2);
+// m.items = [['A', 'B', 'C'], ['D', 'E', 'F']]
 ```
 
 Calling `Mangler()` with a parameter will automatically add those items to the collection with `.add()`.

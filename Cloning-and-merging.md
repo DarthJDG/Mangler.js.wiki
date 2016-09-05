@@ -1,4 +1,4 @@
-The `.clone()` and `.merge()` function can be used to create deep or shallow copies of objects, respectively. `.merge()` can also copy object properties from one object to another.
+The `.clone()` and `.merge()` functions can be used to create deep or shallow copies of objects, respectively. `.merge()` can also copy object properties from one object to another.
 
 ## Deep copy
 
@@ -21,9 +21,9 @@ copy.array[0].foo = 'new value';
 console.log(object.array[0].foo);
 ```
 
-By default, Mangler.js knows how to clone **object literals**, **arrays**, **mangler objects** and **Date objects** with unlimited levels of nesting. If however it encounters an object instance of an unknown type, it will copy its reference directly, pointing to the original object. To learn how to make Mangler.js clone other object types, read the advanced topic of [Type handling](Type_hangling).
+By default, Mangler.js knows how to clone **object literals**, **arrays**, **mangler objects** and **Date objects** with unlimited levels of nesting. If however it encounters an object instance of an unknown type, it will copy its reference directly, pointing to the original object. To learn how to make Mangler.js clone other object types, read the advanced topic of [[Type handling]].
 
-To add support for less common native types, such as typed arrays, look at the [Mangler-natives](Mangler-natives) module.
+To add support for less common native types, such as typed arrays, look at the [[Mangler-natives]] module.
 
 ## Shallow copy
 
@@ -78,7 +78,7 @@ object = {
 Mangler.merge(object, { two: 2 });
 
 // Merge multiple objects
-Mangler.merge(object, [{ one: -1 }, { three: 4 }]);
+Mangler.merge(object, [{ one: -1 }, { three: 3 }]);
 
 /*
 object = {

@@ -6,4 +6,5 @@
 * [[Cloning and merging]]
 * [[Queries and filters]]
 * [[Aggregators]]
+* [[Type handling]]
 * [[API reference]]

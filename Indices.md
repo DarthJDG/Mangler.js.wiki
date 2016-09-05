@@ -33,7 +33,7 @@ index['002'].name = 'Rob';
 
 In the above example, the values of the `index` object are direct references to the items in the `data` array. Changing the name through the index will change the original object in the `data` array.
 
-Index values are supposed to be unique. If there are multiple objects that resolve to the same index value, the last one will be in the index object, and the previous items will not be accessible through the index. To group objects by a certain field value, look at [aggregators](Aggregate).
+Index values are supposed to be unique. If there are multiple objects that resolve to the same index value, the last one will be in the index object, and the previous items will not be accessible through the index. To group objects by a certain field value, look at [[Aggregators]].
 
 ## Multi-key indices
 
