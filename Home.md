@@ -1,6 +1,13 @@
 # Mangler.js documentation
 
-Mangler.js is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data, while attempting to keep object references intact. Read on for a brief introduction on installation and feature highlights, or jump right to the **[[API reference]]** page for all methods and properties.
+[Mangler.js](http://codebin.co.uk/projects/mangler-js) is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data, while attempting to keep object references.
+
+## Features
+
+ - Provides an extensive set of utility functions. Avoid re-writing boilerplate code all the time and concentrate on the task itself.
+ - Can also be used as a container to do chained operations.
+ - Uses the MongoDB query language.
+ - Container exposes its internal array for easy integration with other frameworks, like AngularJS.
 
 ## Installation
 
@@ -10,57 +17,47 @@ To use this library, all you need to do is download `mangler.js` from the reposi
     <html>
     <head>
         <script src="mangler.js"></script>
-		
+
 		<!-- include optional mangler.js modules -->
         <script src="mangler-natives.js"></script>
-		
+
 		<!-- include other scripts using mangler.js -->
     </head>
     <body>
 		<!-- content -->
     </body>
     </html>
+	
+## Example
 
-## Basics
+Here's a quick example of what you can do with the library:
 
-The library will register the `Mangler` global. It is an object that contains the library's **mangler functions** that are used to manipulate your data. It also doubles as the **[[Mangler()]]** function, which creates and returns a **mangler object**.
+``` js
+data = [
+	{ name: 'Bill', score: 75, team: 'red' },
+	{ name: 'John', score: 25, team: 'red' },
+	{ name: 'Jack', score: 60, team: 'blue' }
+];
 
-The **mangler object** is mostly just an item container which stores data in its **[[.items[ ]|.items]]** array property, which is a standard javascript array that is publicly accessible and can be manipulated directly. Most **mangler object methods** are just wrappers around the **mangler functions** using `.items` as input and/or output. Many functions return a reference to the mangler object itself for conveniently chaining multiple operations on the same data set.
+m = Mangler(data);
 
-## Adding items
+// Get an array of names
+list = m.extract('name');
 
-Calling `Mangler()` without a parameter will return an empty mangler object, which you can manually put items into via the **[[.add()]]** and **[[.push()]]** methods. The difference between them is when called with an array parameter, `.add()` will add all items in the array separately, while `.push()` will add the array itself.
+// Find the first person whose name starts with J and with a score above 50
+jack = m.findOne({ name: /^J/, score: { $gt: 50 } });
 
-    var data1 = ['A', 'B', 'C'];
-    var data2 = ['D', 'E', 'F'];
-    
-    var m;
-    
-    m = Mangler().add(data1).add(data2);
-    console.log(m.items);
-    
-    m = Mangler().push(data1).push(data2);
-    console.log(m.items);
+// Calculate the average score by team
+results = m.aggregate('avg', { value: 'score', group: 'team' });
 
-The above code will output the following:
+/*
+results = {
+	red: 50,
+	blue: 60
+}
+*/
+```
 
-    ['A', 'B', 'C', 'D', 'E', 'F']
-    [['A', 'B', 'C'], ['D', 'E', 'F']]
+## Learning Mangler.js
 
-Calling `Mangler()` with any parameter will automatically add those items to the collection with `.add()`.
-
-## Further examples
-
-This is only a brief introduction. For more advanced features, explore the methods and functions on the **[[API reference]]** page, or have a look at the highlighted features below:
-
-**[[.explore(callback, path, state)|.explore()]]**  
-Traverses all objects and arrays.
-
-**[[.extract(filter, options)|.extract()]]**  
-Extract parts of your data with path filters.
-
-**[[.flatten(options)|.flatten()]]**  
-Flatten top-level objects by importing the properties of all nested objects.
-
-**[[.index(generator)|.index()]]**  
-Builds a lookup object from the items array, using an object property or a custom key generator.
+The next sections will walk you through the basic features of the library. For more thorough examples, have a look at the individual functions and methods in [API reference](API_Reference).
