@@ -6,5 +6,9 @@
 * [[Cloning and merging]]
 * [[Queries and filters]]
 * [[Aggregators]]
+* Transformations
+  * [[String transforms]]
+  * [[Rename]]
+  * [[Inflate and deflate]]
 * [[Type handling]]
 * [[API reference]]
