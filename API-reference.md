@@ -15,67 +15,67 @@
 | Method | Description |
 |--------|-------------|
 |[[.add()]]|Adds items or arrays of items to the mangler object.
-|[[.aggregate()]]
-|[[.clear()]]
+|[[.aggregate()]]|Processes items in a loop and returns a single or grouped result.
+|[[.clear()]]|Removes all items from the mangler object.
 |[[.clone()]]|Creates a deep copy of the mangler object and all its items.
-|[[.copy()]]
-|[[.deflate()]]|Flatten top-level objects by importing the properties of all nested objects.
+|[[.copy()]]|Copies all items into a new mangler object and returns it.
+|[[.deflate()]]|Turns nested objects and arrays into flat objects.
 |[[.each()]]|Iterates through all items.
 |[[.explore()]]|Traverses all objects and arrays.
 |[[.extract()]]|Extract parts of your data with path filters.
-|[[.filter()]]
-|[[.find()]]
-|[[.findOne()]]
-|[[.first()]]
+|[[.filter()]]|Removes all items that do not pass the test.
+|[[.find()]]|Returns a new mangler object with items that pass the test.
+|[[.findOne()]]|Returns a new mangler object with the first item that passes the test.
+|[[.first()]]|Returns the first item that passes the test.
 |[[.get()]]|Returns the item with the given index.
 |[[.index()]]|Builds a lookup object from the items array, using an object property or a custom key generator.
-|[[.inflate()]]
-|[[.last()]]
-|[[.limit()]]
-|[[.merge()]]
+|[[.inflate()]]|Turns flat objects into nested objects and arrays.
+|[[.last()]]|Returns the last item that passes the test.
+|[[.limit()]]|Truncates the items array to a certain number of items.
+|[[.merge()]]|Copies properties of an object into another. Also works with arrays of objects.
 |[[.push()]]|Adds items to the mangler object.
 |[[.remove()]]|Removes an item.
-|[[.rename()]]
-|[[.test()]]
-|[[.transform()]]
+|[[.rename()]]|Renames matching strings in arrays or object property names.
+|[[.test()]]|Checks if any of the items pass the test.
+|[[.transform()]]|Transforms all items' property names between snake_case, camelCase and TitleCase.
 
 ## Utility functions
 
 | Function | Description |
 |----------|-------------|
-|[[Mangler.aggregate()]]
+|[[Mangler.aggregate()]]|Processes items in a loop and returns a single or grouped result.
 |[[Mangler.clone()]]|Create a deep copy of an object or array.
-|[[Mangler.compareType()]]
-|[[Mangler.deflate()]]
+|[[Mangler.compareType()]]|Checks if two objects have the same type. Also works with constructors.
+|[[Mangler.deflate()]]|Turns nested objects and arrays into a flat object.
 |[[Mangler.each()]]|Iterate through items of an object or array, calling a function for each element.
 |[[Mangler.explore()]]|Traverses all nested objects and arrays, calling a function for each key/value pair.
-|[[Mangler.extract()]]
-|[[Mangler.filter()]]
-|[[Mangler.find()]]
-|[[Mangler.findOne()]]
-|[[Mangler.first()]]
-|[[Mangler.get()]]
-|[[Mangler.getPath()]]
-|[[Mangler.index()]]
-|[[Mangler.inflate()]]
-|[[Mangler.isArray()]]|Checks whether parameter is an array.
-|[[Mangler.isEmpty()]]
-|[[Mangler.isMangler()]]
+|[[Mangler.extract()]]|Extract parts of your data with path filters.
+|[[Mangler.filter()]]|Removes all array items or object properties that do not pass the test.
+|[[Mangler.find()]]|Returns an array of objects that pass the test.
+|[[Mangler.findOne()]]|Returns the first object that passes the test.
+|[[Mangler.first()]]|Returns the first object that passes the test.
+|[[Mangler.get()]]|Reads an object's item by index or key.
+|[[Mangler.getPath()]]|Reads a nested object's item by a path string of keys and indices.
+|[[Mangler.index()]]|Builds a lookup object using an object property or a custom key generator.
+|[[Mangler.inflate()]]|Turns a flat object into nested objects and arrays.
+|[[Mangler.isArray()]]|Checks if parameter is an array.
+|[[Mangler.isEmpty()]]|Checks if parameter is empty. Works with undefined, null, empty string and iterable objects.
+|[[Mangler.isMangler()]]|Checks if parameter is a mangler object.
 |[[Mangler.isObject()]]|Checks whether parameter is an object literal.
-|[[Mangler.last()]]
+|[[Mangler.last()]]|Returns the last object that passes the test.
 |[[Mangler.merge()]]|Copies properties from one object to another.
-|[[Mangler.rename()]]
-|[[Mangler.test()]]
+|[[Mangler.rename()]]|Renames matching strings in arrays or object property names.
+|[[Mangler.test()]]|Checks if the parameter passes a test.
 |[[Mangler.tokenize()]]|Break down an identifier name to an array of words.
-|[[Mangler.transform()]]
+|[[Mangler.transform()]]|Transforms object property names between snake_case, camelCase and TitleCase.
 
 ## Type handling
 
 | Function | Description |
 |----------|-------------|
-|[[Mangler.mergeType()]]|Merge handler bindings to add/remove features.
 |[[Mangler.registerType()]]|Register handler functions for typed object instances.
-|[[Mangler.removeType()]]
+|[[Mangler.mergeType()]]|Merge handler bindings to add/remove features.
+|[[Mangler.removeType()]]|Unregisters a custom handler.
 |[[Mangler.getCloner()]]|Returns the cloning function for an object.
 |[[Mangler.getIterator()]]|Returns the iterator function for an object.
 |[[Mangler.getGetter()]]|Returns the getter function for an object.
