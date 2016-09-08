@@ -4,11 +4,10 @@ Iterate through items of an object or array, calling a function for each element
 Mangler.each(object, callback)
 ```
 
-**object**
-> Object or array to iterate.
-
-**callback**
-> Function to call for each item. Parameters: `function(key, value)`
+| Parameter | Description |
+|-----------|-------------|
+|**object**|Object or array to iterate.
+|**callback**|Function to call for each item. Parameters: `function(key, value)`
 
 ### Returns
 

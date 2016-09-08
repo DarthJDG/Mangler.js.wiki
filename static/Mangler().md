@@ -4,8 +4,9 @@ The main entry point of the library, creates a mangler object from the passed it
 Mangler([item])
 ```
 
-**item**
-> *Optional.* Any value, object or array of items to add.
+| Parameter | Description |
+|-----------|-------------|
+|**item**|*Optional.* Any value, object or array of items to add.
 
 ### Returns
 

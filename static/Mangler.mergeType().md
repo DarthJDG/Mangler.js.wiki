@@ -4,11 +4,10 @@ Merge handler bindings to add/remove features.
 Mangler.mergeType(type, options)
 ```
 
-**type**
-> An *object* instance or its constructor to add/remove handlers for.
-
-**options**
-> An object of handler functions to register.
+| Parameter | Description |
+|-----------|-------------|
+|**type**|An *object* instance or its constructor to add/remove handlers for.
+|**options**|An object of handler functions to register.
 
 ### Returns
 

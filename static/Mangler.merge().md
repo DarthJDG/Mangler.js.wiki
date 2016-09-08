@@ -4,11 +4,10 @@ Copies properties from one object to another.
 Mangler.merge(destination, source)
 ```
 
-**destination**
-> The object to merge properties of `source` into.
-
-**source**
-> The object from which to copy properties.
+| Parameter | Description |
+|-----------|-------------|
+|**destination**|The object to merge properties of `source` into.
+|**source**|The object from which to copy properties.
 
 ### Returns
 

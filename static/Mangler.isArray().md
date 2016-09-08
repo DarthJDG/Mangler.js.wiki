@@ -4,8 +4,9 @@ Checks whether parameter is an array.
 Mangler.isArray(parameter)
 ```
 
-**parameter**
-> Any value, variable or object to check.
+| Parameter | Description |
+|-----------|-------------|
+|**parameter**|Any value, variable or object to check.
 
 ### Returns
 

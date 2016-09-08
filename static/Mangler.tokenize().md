@@ -4,8 +4,9 @@ Break down an identifier name to an array of words.
 Mangler.tokenize(string)
 ```
 
-**string**
-> A **string** with the identifier name to break down. If an **array** is passed, it is returned as is.
+| Parameter | Description |
+|-----------|-------------|
+|**string**|A **string** with the identifier name to break down. If an **array** is passed, it is returned as is.
 
 ### Returns
 

@@ -4,8 +4,9 @@ Creates a deep copy of an object or array.
 Mangler.clone(object)
 ```
 
-**object**
-> Object or array to clone.
+| Parameter | Description |
+|-----------|-------------|
+|**object**|Object or array to clone.
 
 ### Returns
 

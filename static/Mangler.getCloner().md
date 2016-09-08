@@ -4,8 +4,9 @@ Returns the cloning function for an object.
 Mangler.getCloner(object)
 ```
 
-**object**
-> An *object* instance or its constructor to get the cloning function for.
+| Parameter | Description |
+|-----------|-------------|
+|**object**|An *object* instance or its constructor to get the cloning function for.
 
 ### Returns
 

@@ -4,8 +4,9 @@ Returns the getter function for an object.
 Mangler.getGetter(object)
 ```
 
-**object**
-> An *object* instance or its constructor to get the getter function for.
+| Parameter | Description |
+|-----------|-------------|
+|**object**|An *object* instance or its constructor to get the getter function for.
 
 ### Returns
 
