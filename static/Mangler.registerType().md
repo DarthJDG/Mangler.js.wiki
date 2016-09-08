@@ -1,9 +1,11 @@
 Register handler functions for typed object instances.
 
-    Mangler.registerType(type, options)
+``` js
+Mangler.registerType(type, options)
+```
 
 **type**
-> A string with the type of object to register. Constructor name, as returned by **[[Mangler.getType()]]**.
+> An *object* instance or its constructor to register.
 
 **options**
 > An object of handler functions to register.
@@ -28,7 +30,7 @@ Nothing.
 
 ***
 
-By default Mangler.js can only recognise primitive javascript object types. While it is enough to handle object literals and JSON responses, it's quite limiting when it comes to typed objects. By registering handler functions for other object types, you can teach Mangler.js what to do when it encounters certain object instances.
+By default Mangler.js can only recognise primitive javascript object types. While it is enough to handle object literals and JSON data, it's quite limiting when it comes to typed objects. By registering handler functions for other object types, you can teach Mangler.js what to do when it encounters certain object instances.
 
 If you're only using JSON data, simple arrays, object literals, mangler objects and `Date` objects, you don't need to do anything as Mangler.js has built-in support for them.
 
@@ -40,45 +42,51 @@ This method will replace all handler bindings for the specified type. To add/rem
 
 #### Clone
 
-When cloning an object, Mangler.js processes it recursively and creates a deep copy of all sub-objects found. When it encounters an object it doesn't recognise, it will pass the original object reference to the cloned object.
+When cloning an object, Mangler.js processes it recursively and creates a deep copy of all sub-objects found. When it encounters an object it doesn't recognise, it will pass the original object reference to the cloned object:
 
-	// Define a simple object type
-	function MyObject(param) {
-		this.data = param;
-	}
-	
-	// Create an object
-	var a = {
-		id: 1,
-		my: new MyObject('Foo')
-	}
-	
-	// Clone the object and change properties of the clone
-	var b = Mangler.clone(a);
-	b.id = 2;
-	b.my.data = 'Bar';
-	
-	// Output id and data of both objects
-	console.log(a.id, a.my.data);
-	console.log(b.id, b.my.data);
+``` js
+// Define a simple object type
+function MyObject(param) {
+	this.data = param;
+}
 
-Output:
+// Create an object
+var a = {
+	id: 1,
+	my: new MyObject('Foo')
+}
+
+// Clone the object and change properties of the clone
+var b = Mangler.clone(a);
+b.id = 2;
+b.my.data = 'Bar';
+
+// Output id and data of both objects
+console.log(a.id, a.my.data);
+console.log(b.id, b.my.data);
+
+/*
+	Output:
 
 	1 "Bar"
 	2 "Bar"
+*/
+```
 
 As you can see in the above example, object `a` was *mostly* cloned into `b`, but the instance of `MyObject` was not recognised, so the object reference was passed directly to the clone. Therefore both `a.my` and `b.my` points to the same object.
 
 To teach Mangler.js how to clone `MyObject`, register a handler for it:
 
-	Mangler.registerType('MyObject', {
-		clone: function(obj) {
-			var data = Mangler.clone(obj.data);
-			return new MyObject(data);
-		}
-	});
+``` js
+Mangler.registerType(MyObject, {
+	clone: function(obj) {
+		var data = Mangler.clone(obj.data);
+		return new MyObject(data);
+	}
+});
+```
 
-If you register the `MyObject` type before cloning `a` in the above example, `b` will be a perfect clone, and changes to `b.my.data` won't change `a.my.data`. You can also see that you can use **[[Mangler.clone()]]** inside the handler as well to clone anything contained in your object, which would be necessary it you'd pass objects to `data`, not just simple strings as in the example.
+If you register the `MyObject` type before cloning `a` in the above example, `b` will be a perfect clone, and changes to `b.my.data` won't change `a.my.data`. You can also see that you can use **[[Mangler.clone()]]** inside the handler as well to clone anything contained in your object, which would be necessary if you'd pass objects to `data`, not just simple strings as in the example.
 
 If the object has a standard `.clone()` method, the option can be set to `true`. In this case it is expected that `object.clone()` returns a deep copy of itself.
 
@@ -90,92 +98,107 @@ You can register an `each` handler to enable **[[Mangler.each()]]** to iterate t
 
 Let's create a simple object store which stores items in groups, and add some items to it:
 
-	function Store() {
-		this.groups = {};
-	}
-	
-	Store.prototype.addGroup = function(groupName) {
-		this.groups[groupName] = [];
-	}
-	
-	Store.prototype.addItem = function(groupName, item) {
-		var g = this.groups[groupName];
-		if(g) g.push(item);
-	}
-	
-	// Create instance
-	var st = new Store();
-	
-	st.addGroup('foo');
-	st.addGroup('bar');
-	
-	st.addItem('foo', 'A');
-	st.addItem('foo', 'B');
-	st.addItem('bar', 'C');
-	st.addItem('bar', 'D');
+``` js
+function Store() {
+	this.groups = {};
+}
+
+Store.prototype.addGroup = function(groupName) {
+	this.groups[groupName] = [];
+}
+
+Store.prototype.addItem = function(groupName, item) {
+	var g = this.groups[groupName];
+	if(g) g.push(item);
+}
+
+// Create instance
+var st = new Store();
+
+st.addGroup('foo');
+st.addGroup('bar');
+
+st.addItem('foo', 'A');
+st.addItem('foo', 'B');
+st.addItem('bar', 'C');
+st.addItem('bar', 'D');
+```
 
 Calling `Mangler.each()` on the item without registering its type would just ignore it and the callback would never be called. Here are a few different handlers you could write for this object:
 
-	// Expose the groups property directly
-	var exposeHandler = {
-		each: function(obj, callback) {
-			callback('groups', obj.groups);
-		}
-	};
-	
-	// Call it once for each group
-	var groupHandler = {
-		each: function(obj, callback) {
-			Mangler.each(obj.groups, function(groupName, itemsArray) {
-				// Pass on callback return value to stop if needed
-				return callback(groupName, itemsArray);
-			});
-		}
-	};
-	
-	// All items as a single array
-	var itemHandler = {
-		each: function(obj, callback) {
-			var ret, i = 0;
-			
-			Mangler.each(obj.groups, function(groupName, itemsArray) {
-				Mangler.each(itemsArray, function(key, item) {
-					// Bubble up return value to stop if needed
-					ret = callback(i++, item);
-					return ret;
-				});
+``` js
+// Expose the groups property directly
+var exposeHandler = {
+	each: function(obj, callback) {
+		callback('groups', obj.groups);
+	}
+};
+
+// Call it once for each group
+var groupHandler = {
+	each: function(obj, callback) {
+		Mangler.each(obj.groups, function(groupName, itemsArray) {
+			// Pass on callback return value to stop if needed
+			return callback(groupName, itemsArray);
+		});
+	}
+};
+
+// All items as a single array
+var itemHandler = {
+	each: function(obj, callback) {
+		var ret, i = 0;
+		
+		Mangler.each(obj.groups, function(groupName, itemsArray) {
+			Mangler.each(itemsArray, function(key, item) {
+				// Bubble up return value to stop if needed
+				ret = callback(i++, item);
 				return ret;
 			});
-		}
-	};
+			return ret;
+		});
+	}
+};
+```
 
 And this is what the above handlers would do:
 
-	var printKeyValue = function(key, value) {
-		console.log(key, '=', value);
-	};
-	
-	Mangler.registerType('Store', exposeHandler);
-	Mangler.each(st, printKeyValue);
-	
-	// Output:
-	// 'groups' = { foo: ['A', 'B'], bar: ['C', 'D'] }
-	
-	Mangler.registerType('Store', groupHandler);
-	Mangler.each(st, printKeyValue);
-	
-	// Output:
-	// 'foo' = ['A', 'B']
-	// 'bar' = ['C', 'D']
-	
-	Mangler.registerType('Store', itemHandler);
-	Mangler.each(st, printKeyValue);
-	
-	// Output:
-	// 0 = 'A'
-	// 1 = 'B'
-	// 2 = 'C'
-	// 3 = 'D'
+``` js
+var printKeyValue = function(key, value) {
+	console.log(key, '=', value);
+};
+
+Mangler.registerType('Store', exposeHandler);
+Mangler.each(st, printKeyValue);
+
+/*
+	Output:
+
+	'groups' = { foo: ['A', 'B'], bar: ['C', 'D'] }
+*/
+
+Mangler.registerType('Store', groupHandler);
+Mangler.each(st, printKeyValue);
+
+/*
+	Output:
+
+	'foo' = ['A', 'B']
+	'bar' = ['C', 'D']
+*/
+
+Mangler.registerType('Store', itemHandler);
+Mangler.each(st, printKeyValue);
+
+/*
+	Output:
+
+	0 = 'A'
+	1 = 'B'
+	2 = 'C'
+	3 = 'D'
+*/
+```
 
 If the object has a standard `.each()` method, the option can be set to `true`. In this case it is expected that `object.each(callback)` iterated through the object and calls the `callback` function with the parameters `(key, value)`.
 
@@ -195,54 +218,62 @@ When a handler is defined, it explores the inside of object instances as well, a
 
 Using the simple object store example above, this is what's processed when `Store` is **not** registered:
 
-	// Create store instance
-	var st = new Store();
-	
-	st.addGroup('foo');
-	st.addGroup('bar');
-	
-	st.addItem('foo', 'A');
-	st.addItem('foo', 'B');
-	st.addItem('bar', 'C');
-	st.addItem('bar', 'D');
-	
-	// Create object that contains the store instance
-	var a = {
-		hello: 'world',
-		store: st,
-		test: true
-	};
-	
-	// Explore without registering Store
-	Mangler.explore(a, function(key, value, path) {
-		console.log(path + '>' + key);
-	});
+``` js
+// Create store instance
+var st = new Store();
 
-Output:
+st.addGroup('foo');
+st.addGroup('bar');
 
-	>hello
-	>store
-	>test
+st.addItem('foo', 'A');
+st.addItem('foo', 'B');
+st.addItem('bar', 'C');
+st.addItem('bar', 'D');
+
+// Create object that contains the store instance
+var a = {
+	hello: 'world',
+	store: st,
+	test: true
+};
+
+// Explore without registering Store
+Mangler.explore(a, function(key, value, state) {
+	console.log(state.$path);
+});
+
+/*
+	Output:
+
+	hello
+	store
+	test
+*/
+```
 
 After registering `Store`:
 
-	Mangler.registerType('Store', groupHandler);
-	
-	Mangler.explore(a, function(key, value, path) {
-		console.log(path + '>' + key);
-	});
+``` js
+Mangler.registerType(Store, groupHandler);
 
-Output:
+Mangler.explore(a, function(key, value, state) {
+	console.log(state.$path);
+});
 
-	>hello
-	>store
-	.store>foo
-	.store.foo>0
-	.store.foo>1
-	.store>bar
-	.store.bar>0
-	.store.bar>1
-	>test
+/*
+	Output:
+
+	hello
+	store
+	store.foo
+	store.foo[0]
+	store.foo[1]
+	store.bar
+	store.bar[0]
+	store.bar[1]
+	test
+*/
+```
 
 **[[.extract()]]**
 
@@ -250,32 +281,35 @@ Similarly to `Mangler.explore()` above, when a handler is defined it also explor
 
 Staying with the above example:
 
-	// Create store instance
-	var st = new Store();
-	
-	st.addGroup('foo');
-	st.addGroup('bar');
-	
-	st.addItem('foo', 'A');
-	st.addItem('foo', 'B');
-	st.addItem('bar', 'C');
-	st.addItem('bar', 'D');
-	
-	// Create object that contains the store instance
-	var a = {
-		hello: 'world',
-		store: st,
-		test: true
-	};
-	
-	// Register handler
-	Mangler.registerType('Store', groupHandler);
-	
-	// Do an extraction
-	Mangler(a).extract('filter');
+``` js
+// Create store instance
+var st = new Store();
+
+st.addGroup('foo');
+st.addGroup('bar');
+
+st.addItem('foo', 'A');
+st.addItem('foo', 'B');
+st.addItem('bar', 'C');
+st.addItem('bar', 'D');
+
+// Create object that contains the store instance
+var a = {
+	hello: 'world',
+	store: st,
+	test: true
+};
+
+// Register handler
+Mangler.registerType(Store, groupHandler);
+
+// Do an extraction
+Mangler(a).extract('filter');
+```
 
 The above will try to match `'filter'` against the following paths as it processes the object:
 
+```
 	[0].hello
 	[0].store
 	[0].store.foo
@@ -285,3 +319,4 @@ The above will try to match `'filter'` against the following paths as it process
 	[0].store.bar[0]
 	[0].store.bar[1]
 	[0].test
+```

@@ -1,6 +1,8 @@
 Creates a deep copy of an object or array.
 
-    Mangler.clone(object)
+``` js
+Mangler.clone(object)
+```
 
 **object**
 > Object or array to clone.
@@ -13,18 +15,17 @@ Returns a deep copy of `object`.
 
 The `Mangler.clone()` function attempts to create a deep copy of anything that's passed as the `object` parameter. The returned object will be identical to the one that's passed, but no references will point to the original data.
 
-    var data = { firstname: 'John', lastname: 'Smith' };
-    var clone = Mangler.clone(data);
-    
-    clone.firstname = 'Fred';
-    
-    console.log(data);
-    console.log(clone);
+``` js
+data = { firstname: 'John', lastname: 'Smith' };
+clone = Mangler.clone(data);
 
-Output:
+clone.firstname = 'Fred';
 
-    { firstname: 'John', lastname: 'Smith' }
-    { firstname: 'Fred', lastname: 'Smith' }
+/*
+	data = { firstname: 'John', lastname: 'Smith' }
+	clone = { firstname: 'Fred', lastname: 'Smith' }
+*/
+```
 
 #### Cloning object instances
 

@@ -1,15 +1,14 @@
 Traverses all nested objects and arrays, calling a function for each key/value pair.
 
-    Mangler.explore(object, callback, [path, [state]])
+``` js
+Mangler.explore(object, callback[, state])
+```
 
 **object**
 > Object or array to traverse.
 
 **callback**
-> Function to call for each key/value pair. Parameters: `function(key, value, path, state)`. See below for details.
-
-**path**
-> *Optional.* Base path to prepend to callback parameter.
+> Function to call for each key/value pair. Parameters: `function(key, value, state)`. See below for details.
 
 **state**
 > *Optional.* State object passed down the hierarchy. See below for details.
@@ -20,15 +19,13 @@ Nothing.
 
 ***
 
-This function is also used internally by many Mangler.js methods. It is identical to the **[[.explore()]]** mangler object method, but allows you to traverse any object or array passed as the first `object` parameter.
+This function is also used internally by some Mangler.js methods. It is identical to the **[[.explore()]]** mangler object method, but allows you to traverse any object or array passed as the first `object` parameter.
 
-If we create a mangler object:
+For a mangler object `m`, the following calls are identical:
 
-	var m = Mangler(items);
+``` js
+m.explore(callback, state);
+Mangler.explore(m.items, callback, state);
+```
 
-then the following calls are identical:
-
-	m.explore(callback, path, state);
-	Mangler.explore(m.items, callback, path, state);
-
-Please see **[[.explore()]]** for more info and usage.
+See **[[.explore()]]** for more information and usage.

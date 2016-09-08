@@ -1,9 +1,11 @@
 Returns the iterator function for an object.
 
-    Mangler.getIterator(object)
+``` js
+Mangler.getIterator(object)
+```
 
 **object**
-> An *object* to get the iterator function for. Alternatively you can pass a type name *string*, as returned by **[[Mangler.getType()]]**.
+> An *object* instance or its contructor to get the iterator function for.
 
 ### Returns
 
@@ -13,19 +15,25 @@ Returns an iterator function in the form of `function(object, callback)`, or `nu
 
 Gets an iterator function for any object that's supported by Mangler.js:
 
-	var a = Mangler([1, 2, 3]);
-	
-	var each = Mangler.getIterator(a);
-	if(each) each(a, function() { /* Do something */ });
+``` js
+a = Mangler([1, 2, 3]);
+
+each = Mangler.getIterator(a);
+if(each) each(a, function() { /* Do something */ });
+```
 
 The above example is identical to:
 
-	var a = Mangler([1, 2, 3]);
-	
-	Mangler.each(a, function() { /* Do something */ });
+``` js
+a = Mangler([1, 2, 3]);
+
+Mangler.each(a, function() { /* Do something */ });
+```
 
 To check whether an object type is iterable:
 
-	var isIterable = !!Mangler.getIterator('Date');     // false
+``` js
+isIterable = !!Mangler.getIterator(Date);     // false
+```
 
 For supported object types and to add support for other objects, see **[[Mangler.registerType()]]**.

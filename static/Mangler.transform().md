@@ -1,6 +1,8 @@
 Switch an identifier name between snake_case, camelCase and TitleCase.
 
-    Mangler.toCase(idname[, type])
+``` js
+Mangler.transform(idname[, type])
+```
 
 **idname**
 > String with the identifier name to convert, or an array of words.
@@ -19,7 +21,7 @@ Returns the converted identifier name as a string.
 
 ***
 
-If `idname` is a **string**, `Mangler.toCase()` will try to guess what case it is in, and splits it into an array of words. If an **array** is passed, it is used directly as a list of words.
+If `idname` is a **string**, `Mangler.transform()` will try to guess what case it is in, and splits it into an array of words. If an **array** is passed, it is used directly as a list of words.
 
 The list of words are then put together in the required case set by the `type` parameter.
 
@@ -35,11 +37,13 @@ Converting from `camel` and `title` might cause some problems when dealing with 
 
 #### Examples
 
-	Mangler.toCase('ALongIdentifierName');               // Returns: a_long_identifier_name
-	Mangler.toCase('ALongIdentifierName', '_');          // Returns: a_long_identifier_name
-	Mangler.toCase('ALongIdentifierName', 'camel');      // Returns: aLongIdentifierName
-	
-	Mangler.toCase('a_long_identifier_name', 'title');   // Returns: ALongIdentifierName
-	Mangler.toCase('a_long_identifier_name', 'upper_');  // Returns: A_LONG_IDENTIFIER_NAME
-	
-	Mangler.toCase('DontMess_WithTheSnake', 'lower_');   // Returns: dontmess_withthesnake
+``` js
+Mangler.transform('ALongIdentifierName');               // = 'a_long_identifier_name'
+Mangler.transform('ALongIdentifierName', '_');          // = 'a_long_identifier_name'
+Mangler.transform('ALongIdentifierName', 'camel');      // = 'aLongIdentifierName'
+
+Mangler.transform('a_long_identifier_name', 'title');   // = 'ALongIdentifierName'
+Mangler.transform('a_long_identifier_name', 'upper_');  // = 'A_LONG_IDENTIFIER_NAME'
+
+Mangler.transform('DontMess_WithTheSnake', 'lower_');   // = 'dontmess_withthesnake'
+```

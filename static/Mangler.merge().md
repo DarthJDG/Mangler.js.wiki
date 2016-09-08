@@ -1,6 +1,8 @@
 Copies properties from one object to another.
 
-    Mangler.merge(destination, source)
+``` js
+Mangler.merge(destination, source)
+```
 
 **destination**
 > The object to merge properties of `source` into.
@@ -20,15 +22,14 @@ Note that `Mangler.merge()` does not create a deep copy of the `source` object, 
 
 #### Example
 
-	var a = { firstname: 'John', lastname: 'Bond' };
-	var b = { firstname: 'James', role: 'Secret Agent' };
-	
-	Mangler.merge(a, b);
-	
-	console.log(a);
-	console.log(b);
+``` js
+a = { firstname: 'John', lastname: 'Bond' };
+b = { firstname: 'James', role: 'Secret Agent' };
 
-Output:
+Mangler.merge(a, b);
 
-	{ firstname: 'James', lastname: 'Bond', role: 'Secret Agent' }
-	{ firstname: 'James', role: 'Secret Agent' }
+/*
+	a = { firstname: 'James', lastname: 'Bond', role: 'Secret Agent' }
+	b = { firstname: 'James', role: 'Secret Agent' }
+*/
+```
