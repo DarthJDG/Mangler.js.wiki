@@ -1,6 +1,8 @@
 The main entry point of the library, creates a mangler object from the passed item and returns a reference to it.
 
-    Mangler([item])
+``` js
+Mangler([item])
+```
 
 **item**
 > *Optional.* Any value, object or array of items to add.
