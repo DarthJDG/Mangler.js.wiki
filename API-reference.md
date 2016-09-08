@@ -21,7 +21,7 @@
 |[[.copy()]]|Copies all items into a new mangler object and returns it.
 |[[.deflate()]]|Turns nested objects and arrays into flat objects.
 |[[.each()]]|Iterates through all items.
-|[[.explore()]]|Traverses all objects and arrays.
+|[[.explore()]]|Traverses all nested objects and arrays in the items array, calling a function for each key/value pair.
 |[[.extract()]]|Extract parts of your data with path filters.
 |[[.filter()]]|Removes all items that do not pass the test.
 |[[.find()]]|Returns a new mangler object with items that pass the test.
