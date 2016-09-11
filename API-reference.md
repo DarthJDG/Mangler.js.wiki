@@ -21,14 +21,16 @@
 |[[.copy()]]|Copies all items into a new mangler object and returns it.
 |[[.deflate()]]|Turns nested objects and arrays into flat objects.
 |[[.each()]]|Iterates through all items.
+|[[.end()]]|Loads a previous mangler object from the chain, before the last `find`, `findOne` or `explore` call.
+|[[.endAll()]]|Loads the mangler object from the top of the chain.
 |[[.explore()]]|Traverses all nested objects and arrays in the items array, calling a function for each key/value pair.
-|[[.extract()]]|Extract parts of your data with path filters.
+|[[.extract()]]|Extracts parts of items with path filters and returns a new mangler object with the result.
 |[[.filter()]]|Removes all items that do not pass the test.
 |[[.find()]]|Returns a new mangler object with items that pass the test.
 |[[.findOne()]]|Returns a new mangler object with the first item that passes the test.
 |[[.first()]]|Returns the first item that passes the test.
 |[[.get()]]|Returns the item with the given index.
-|[[.index()]]|Builds a lookup object from the items array, using an object property or a custom key generator.
+|[[.index()]]|Builds a lookup object from the items array, using an object properties or a custom key generator.
 |[[.inflate()]]|Turns flat objects into nested objects and arrays.
 |[[.last()]]|Returns the last item that passes the test.
 |[[.limit()]]|Truncates the items array to a certain number of items.
