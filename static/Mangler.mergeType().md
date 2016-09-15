@@ -11,7 +11,7 @@ Mangler.mergeType(type, options)
 
 ### Returns
 
-Nothing.
+`true` if successful. This function always succeeds, invalid handlers are ignored.
 
 ### Options
 
