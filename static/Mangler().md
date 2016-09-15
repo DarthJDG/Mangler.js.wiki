@@ -1,4 +1,4 @@
-The main entry point of the library, creates a mangler object from the passed item and returns a reference to it.
+The main entry point of the library, returns a mangler object built from the passed items.
 
 ``` js
 Mangler([item])

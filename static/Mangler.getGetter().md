@@ -6,7 +6,7 @@ Mangler.getGetter(object)
 
 | Parameter | Description |
 |-----------|-------------|
-|**object**|An *object* instance or its constructor to get the getter function for.
+|**object**|An object instance or its constructor to get the getter function for.
 
 ### Returns
 

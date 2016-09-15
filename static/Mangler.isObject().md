@@ -1,4 +1,4 @@
-Checks whether parameter is an object literal.
+Checks if parameter is an object literal.
 
 ``` js
 Mangler.isObject(parameter)

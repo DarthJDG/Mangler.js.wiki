@@ -6,8 +6,8 @@ Mangler.merge(destination, source)
 
 | Parameter | Description |
 |-----------|-------------|
-|**destination**|The object to merge properties of `source` into.
-|**source**|The object from which to copy properties.
+|**destination**|The object or array of objects to merge properties of `source` into.
+|**source**|The object or array of objects from which to copy properties.
 
 ### Returns
 
@@ -32,3 +32,12 @@ Mangler.merge(a, b);
 	b = { firstname: 'James', role: 'Secret Agent' }
 */
 ```
+
+#### Arrays of objects
+
+Both the `destination` and `source` parameters can be either an **object** or an **array of objects**. Depending on the type of the parameters, it will do one of the following:
+
+ - `merge(object, object)` will copy object properties from source to destination.
+ - `merge(object, array)` will copy object properties from all source objects to destination in order.
+ - `merge(array, object)` will copy object properties from source into all destination objects
+ - `merge(array, array)` will copy object properties from all source objects into destination objects with matching array indices. If source has more items, extra items will be ignored. If destination has more items, extra items are unchanged.

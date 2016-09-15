@@ -1,35 +1,33 @@
-Switch an identifier name between snake_case, camelCase and TitleCase.
+Transforms strings or object property names between snake_case, camelCase and TitleCase.
 
 ``` js
-Mangler.transform(idname[, type])
+Mangler.transform(object[, type])
 ```
 
 | Parameter | Description |
 |-----------|-------------|
-|**idname**|String with the identifier name to convert, or an array of words.
-|**type**|*Optional.* The type of case to convert `idname` to:<ul><li>`'_'`: snake_case (default)</li><li>`'upper_'`: SNAKE_CASE uppercased</li><li>`'lower_'`: snake_case lowercased</li><li>`'camel'`: camelCase</li><li>`'title'`: TitleCase</li></ul>
+|**object**|String or array of strings to transform. Alternatively an object or array of objects to transform properties of.
+|**options**|*Optional.* An *object* with optional method modifiers, or a *string* to pass as the `to` option.
 
 ### Returns
 
-Returns the converted identifier name as a string.
+Returns the converted object.
+
+### Options
+
+| Property | Description |
+|----------|-------------|
+|**to**|Defaults to `'_'`. The type of case to convert to:<ul><li>`'_'`: snake_case (default)</li><li>`'upper_'`: SNAKE_CASE uppercased</li><li>`'lower_'`: snake_case lowercased</li><li>`'camel'`: camelCase</li><li>`'title'`: TitleCase</li></ul>
+|**from**|Defaults to `'auto'`. In addition, it can be any of the explicit source formats supported by **[[Mangler.tokenize()]]**.
+|**ignore**|Defaults to empty array. A string or array of strings to ignore and leave as is.
 
 ***
 
-If `idname` is a **string**, `Mangler.transform()` will try to guess what case it is in, and splits it into an array of words. If an **array** is passed, it is used directly as a list of words.
+#### Strings and array of strings
 
-The list of words are then put together in the required case set by the `type` parameter.
+If `object` is a **string**, `Mangler.transform()` will converts and returns it by splitting it into tokens via **[[Mangler.tokenize()]]** using the `from` option, then putting them back together using the `to` option. If an **array of strings** is passed, all string are converted and an array is returned.
 
-#### Word detection in idname string
-
-Uses **[[Mangler.tokenize()]]** to break down the identifier name to a list of words. If there are any underscores in `idname`, it will be treated as snake case. Otherwise, it will try to find word boundaries by looking at switches between numbers and uppercase and lowercase letters. This means that if you mix camel/title case with underscores, your camel/title case parts will be treated as a single word.
-
-#### Conversion
-
-Conversions between `_`, `upper_` and `lower_` should be safe, as well as converting from any snake case to `camel` or `title`. If `idname` is an array, it will be properly converted to any case.
-
-Converting from `camel` and `title` might cause some problems when dealing with single letter words.
-
-#### Examples
+When using the default `auto` option, if there are any underscores in the string, it will be treated as snake case. Otherwise, it will try to find word boundaries by looking at switches between numbers and uppercase and lowercase letters. This means that if you mix camel/title case with underscores, your camel/title case parts will be treated as a single word.
 
 ``` js
 Mangler.transform('ALongIdentifierName');               // = 'a_long_identifier_name'
@@ -40,4 +38,40 @@ Mangler.transform('a_long_identifier_name', 'title');   // = 'ALongIdentifierNam
 Mangler.transform('a_long_identifier_name', 'upper_');  // = 'A_LONG_IDENTIFIER_NAME'
 
 Mangler.transform('DontMess_WithTheSnake', 'lower_');   // = 'dontmess_withthesnake'
+```
+
+#### Objects and array of objects
+
+If an **object** is passed its property names will be transformed, not their values, then the changed object is returned. For **arrays of objects** all objects will be processed in order, and the array is returned.
+
+``` js
+o = {
+	property_one: 'A',
+	PropertyTwo: 'B',
+	PROPERTY_THREE: 'C'
+};
+
+Mangler.transform(o, { to: 'camel', ignore: 'PROPERTY_THREE' });
+
+/*
+	o = {
+		propertyOne: 'A',
+		propertyTwo: 'B',
+		PROPERTY_THREE: 'C'
+	}
+*/
+```
+
+#### Custom delimiter
+
+You can also use a custom single-character delimiter in place of an underscore in `'_'`, `'lower_'` and `'upper_'`:
+
+``` js
+o = Mangler.transform({ 'use-custom-delimiter': 'value' }, { from: '-', to: 'upper#' });
+
+/*
+	o = {
+		'USE#CUSTOM#DELIMITER': 'value'
+	}
+*/
 ```

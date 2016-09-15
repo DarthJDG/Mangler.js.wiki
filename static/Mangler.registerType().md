@@ -6,7 +6,7 @@ Mangler.registerType(type, options)
 
 | Parameter | Description |
 |-----------|-------------|
-|**type**|An *object* instance or its constructor to register.
+|**type**|An object instance or its constructor to register.
 |**options**|An object of handler functions to register.
 
 ### Returns
@@ -45,13 +45,13 @@ function MyObject(param) {
 }
 
 // Create an object
-var a = {
+a = {
 	id: 1,
 	my: new MyObject('Foo')
 }
 
 // Clone the object and change properties of the clone
-var b = Mangler.clone(a);
+b = Mangler.clone(a);
 b.id = 2;
 b.my.data = 'Bar';
 
@@ -67,7 +67,7 @@ console.log(b.id, b.my.data);
 */
 ```
 
-As you can see in the above example, object `a` was *mostly* cloned into `b`, but the instance of `MyObject` was not recognised, so the object reference was passed directly to the clone. Therefore both `a.my` and `b.my` points to the same object.
+In the above example, object `a` was *mostly* cloned into `b`, but the instance of `MyObject` was not recognised, so the object reference was passed directly to the clone. Therefore both `a.my` and `b.my` points to the same object.
 
 To teach Mangler.js how to clone `MyObject`, register a handler for it:
 
@@ -80,7 +80,7 @@ Mangler.registerType(MyObject, {
 });
 ```
 
-If you register the `MyObject` type before cloning `a` in the above example, `b` will be a perfect clone, and changes to `b.my.data` won't change `a.my.data`. You can also see that you can use **[[Mangler.clone()]]** inside the handler as well to clone anything contained in your object, which would be necessary if you'd pass objects to `data`, not just simple strings as in the example.
+If you register the `MyObject` type before cloning `a` in the above example, `b` will be a perfect clone, and changes to `b.my.data` won't change `a.my.data`. You can use **[[Mangler.clone()]]** inside the handler as well to clone anything contained in your object, which would be necessary if you'd pass objects to `data`, not just simple strings as in the example.
 
 If the object has a standard `.clone()` method, the option can be set to `true`. In this case it is expected that `object.clone()` returns a deep copy of itself.
 
@@ -122,14 +122,14 @@ Calling `Mangler.each()` on the item without registering its type would just ign
 
 ``` js
 // Expose the groups property directly
-var exposeHandler = {
+exposeHandler = {
 	each: function(obj, callback) {
 		callback('groups', obj.groups);
 	}
 };
 
 // Call it once for each group
-var groupHandler = {
+groupHandler = {
 	each: function(obj, callback) {
 		Mangler.each(obj.groups, function(groupName, itemsArray) {
 			// Pass on callback return value to stop if needed
@@ -139,7 +139,7 @@ var groupHandler = {
 };
 
 // All items as a single array
-var itemHandler = {
+itemHandler = {
 	each: function(obj, callback) {
 		var ret, i = 0;
 		
@@ -158,11 +158,11 @@ var itemHandler = {
 And this is what the above handlers would do:
 
 ``` js
-var printKeyValue = function(key, value) {
+printKeyValue = function(key, value) {
 	console.log(key, '=', value);
 };
 
-Mangler.registerType('Store', exposeHandler);
+Mangler.registerType(Store, exposeHandler);
 Mangler.each(st, printKeyValue);
 
 /*
@@ -171,7 +171,7 @@ Mangler.each(st, printKeyValue);
 	'groups' = { foo: ['A', 'B'], bar: ['C', 'D'] }
 */
 
-Mangler.registerType('Store', groupHandler);
+Mangler.registerType(Store, groupHandler);
 Mangler.each(st, printKeyValue);
 
 /*
@@ -181,7 +181,7 @@ Mangler.each(st, printKeyValue);
 	'bar' = ['C', 'D']
 */
 
-Mangler.registerType('Store', itemHandler);
+Mangler.registerType(Store, itemHandler);
 Mangler.each(st, printKeyValue);
 
 /*
@@ -200,7 +200,7 @@ The option can also be `'array'` if object is array-like. It must have a `length
 
 #### Methods affected by an each handler
 
-Although it can be used for manual iteration, the primary purpose of writing an `each` handler is to modify the behaviour of internal Mangler.js methods:
+The primary purpose of writing an `each` handler is to modify the behaviour of various Mangler.js methods:
 
 **[[Mangler.each()]]**
 
@@ -214,7 +214,7 @@ Using the simple object store example above, this is what's processed when `Stor
 
 ``` js
 // Create store instance
-var st = new Store();
+st = new Store();
 
 st.addGroup('foo');
 st.addGroup('bar');
@@ -225,7 +225,7 @@ st.addItem('bar', 'C');
 st.addItem('bar', 'D');
 
 // Create object that contains the store instance
-var a = {
+a = {
 	hello: 'world',
 	store: st,
 	test: true
@@ -277,7 +277,7 @@ Staying with the above example:
 
 ``` js
 // Create store instance
-var st = new Store();
+st = new Store();
 
 st.addGroup('foo');
 st.addGroup('bar');
@@ -288,7 +288,7 @@ st.addItem('bar', 'C');
 st.addItem('bar', 'D');
 
 // Create object that contains the store instance
-var a = {
+a = {
 	hello: 'world',
 	store: st,
 	test: true

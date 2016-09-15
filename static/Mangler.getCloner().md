@@ -6,7 +6,7 @@ Mangler.getCloner(object)
 
 | Parameter | Description |
 |-----------|-------------|
-|**object**|An *object* instance or its constructor to get the cloning function for.
+|**object**|An object instance or its constructor to get the cloning function for.
 
 ### Returns
 
@@ -32,7 +32,7 @@ cloned_a = Mangler.clone(a);
 To check whether an object type is clonable:
 
 ``` js
-isClonable = !!Mangler.getCloner(Date);
+isClonable = !!Mangler.getCloner(Date);     // true
 ```
 
 For supported object types and to add support for other objects, see **[[Mangler.registerType()]]**.

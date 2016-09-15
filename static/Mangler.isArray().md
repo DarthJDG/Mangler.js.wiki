@@ -1,4 +1,4 @@
-Checks whether parameter is an array.
+Checks if parameter is an array.
 
 ``` js
 Mangler.isArray(parameter)
@@ -10,7 +10,7 @@ Mangler.isArray(parameter)
 
 ### Returns
 
-Returns **true** if parameter is an array, **false** otherwise.
+Returns **true** if parameter is a JavaScript array, **false** otherwise.
 
 ***
 

@@ -2,7 +2,7 @@
 
 | Global | Description |
 |--------|-------------|
-|[[Mangler()]]|The main entry point of the library, creates a mangler object from the passed items and returns a reference to it.
+|[[Mangler()]]|The main entry point of the library, returns a mangler object built from the passed items.
 
 ## Mangler object properties
 
@@ -63,13 +63,13 @@
 |[[Mangler.isArray()]]|Checks if parameter is an array.
 |[[Mangler.isEmpty()]]|Checks if parameter is empty. Works with undefined, null, empty string and iterable objects.
 |[[Mangler.isMangler()]]|Checks if parameter is a mangler object.
-|[[Mangler.isObject()]]|Checks whether parameter is an object literal.
+|[[Mangler.isObject()]]|Checks if parameter is an object literal.
 |[[Mangler.last()]]|Returns the last object that passes the test.
 |[[Mangler.merge()]]|Copies properties from one object to another.
 |[[Mangler.rename()]]|Renames matching strings in arrays or object property names.
 |[[Mangler.test()]]|Checks if the parameter passes a test.
 |[[Mangler.tokenize()]]|Break down an identifier name to an array of words.
-|[[Mangler.transform()]]|Transforms object property names between snake_case, camelCase and TitleCase.
+|[[Mangler.transform()]]|Transforms strings or object property names between snake_case, camelCase and TitleCase.
 
 ## Type handling
 

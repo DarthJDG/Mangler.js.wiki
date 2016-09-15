@@ -6,7 +6,7 @@ Mangler.getIterator(object)
 
 | Parameter | Description |
 |-----------|-------------|
-|**object**|An *object* instance or its contructor to get the iterator function for.
+|**object**|An object instance or its contructor to get the iterator function for.
 
 ### Returns
 
@@ -20,7 +20,7 @@ Gets an iterator function for any object that's supported by Mangler.js:
 a = Mangler([1, 2, 3]);
 
 each = Mangler.getIterator(a);
-if(each) each(a, function() { /* Do something */ });
+if(each) each(a, function(key, value) { /* Do something */ });
 ```
 
 The above example is identical to:
@@ -28,7 +28,7 @@ The above example is identical to:
 ``` js
 a = Mangler([1, 2, 3]);
 
-Mangler.each(a, function() { /* Do something */ });
+Mangler.each(a, function(key, value) { /* Do something */ });
 ```
 
 To check whether an object type is iterable:
