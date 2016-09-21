@@ -20,7 +20,7 @@ The following variable types are used throughout this documentation:
 |**Boolean**|a boolean value, `true` or `false`
 |**String**|a standard JavaScript string
 |**Object**|a standard object literal, instance of `Object`
-|*Array**|a standard array, instance of `Array`
+|**Array**|a standard array, instance of `Array`
 |**Array.Type**|an array with items of a specific type.
 |**Instance**|an object instance, can be Object, Array or any object created by the `new` keyword
 |**Function**|a JavaScript function
@@ -32,10 +32,10 @@ The following variable types are used throughout this documentation:
 
 | Type | Description |
 |------|-------------|
-|**Mangler**|a mangler object, returned by `Mangler()` or its chainable methods
-|**Iterable**|an object instance which can be iterated using `Mangler.each()`, i.e. Object, Array or Mangler by default
-|**Cloneable**|an object instance which can be cloned using `Mangler.clone()`, i.e. Object, Array, Mangler or Date by default
-|**Test**|a test expression that can be evaluated by `Mangler.test()`
+|**Mangler**|a mangler object, returned by **[[Mangler()]]** or its chainable methods
+|**Iterable**|an object instance which can be iterated using **[[Mangler.each()]]**, i.e. Object, Array or Mangler by default
+|**Cloneable**|an object instance which can be cloned using **[[Mangler.clone()]]**, i.e. Object, Array, Mangler or Date by default
+|**Test**|a test expression that can be evaluated by **[[Mangler.test()]]**
 
 ## Examples coding style
 
