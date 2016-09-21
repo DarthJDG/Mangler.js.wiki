@@ -4,13 +4,13 @@ Checks if parameter is an object literal.
 Mangler.isObject(parameter)
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-|**parameter**|Any value, variable or object to check.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+|**parameter**|Any||Any value, variable or object to check.
 
 ### Returns
 
-Returns **true** if parameter is an object literal, **false** otherwise.
+Returns `true` if parameter is an object literal, `false` otherwise.
 
 ***
 

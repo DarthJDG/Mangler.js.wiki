@@ -5,28 +5,32 @@ This section covers basics about the terminology used throughout this documentat
 When specifying function and method syntax, optional parameters are surrounded by square brackets:
 
 ``` js
-Mangler.explore(iterable, callback[, path[, state]])
+Mangler.explore(iterable, callback[, state])
 ```
 
 ## Variable types
 
-Variable types for options and parameters are enclosed in angle brackets. The following types are used throughout this documentation:
+The following variable types are used throughout this documentation:
 
 **Standard types:**
- - `<integer>` is a positive or negative integer
- - `<string>` is a standard JavaScript string
- - `<object>` is a standard object literal, instance of `Object`
- - `<array>` is a standard array, instance of `Array`
- - `<instance>` is an object instance, can be `<object>`, `<array>` or any object created by the `new` keyword
- - `<function>` is a JavaScript function
- - `<value>` is any primitive JavaScript value, i.e. numbers, strings, boolean values
- - `<any>` is literally anything
+ - **Number**: a positive or negative integer
+ - **Boolean**: a boolean value, `true` or `false`
+ - **String**: a standard JavaScript string
+ - **Object**: a standard object literal, instance of `Object`
+ - **Array**: a standard array, instance of `Array`
+ - **Array.Type**: an array with items of a specific type.
+ - **Instance**: an object instance, can be Object, Array or any object created by the `new` keyword
+ - **Function**: a JavaScript function
+ - **RegExp**: a regular expression object for matching strings
+ - **Value**: any primitive JavaScript value, i.e. numbers, strings, boolean values
+ - **Any**: is literally anything
 
 **Mangler.js specific:**
- - `<mangler>` is a mangler object, returned by `Mangler()` or its chainable methods
- - `<iterable>` is an object instance which can be iterated using `Mangler.each()`, i.e. `<object>`, `<array>` and `<mangler>` by default
- - `<test>` is a test expression that can be evaluated by `Mangler.test()`
+ - **Mangler**: a mangler object, returned by `Mangler()` or its chainable methods
+ - **Iterable**: an object instance which can be iterated using `Mangler.each()`, i.e. Object, Array or Mangler by default
+ - **Cloneable**: an object instance which can be cloned using `Mangler.clone()`, i.e. Object, Array, Mangler or Date by default
+ - **Test**: a test expression that can be evaluated by `Mangler.test()`
 
-## Coding style
+## Examples coding style
 
 In many of the examples, the `var` keyword is omitted to shorten code and reduce clutter. You should always declare your variables properly in production code.

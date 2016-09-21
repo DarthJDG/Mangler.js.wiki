@@ -4,10 +4,10 @@ Break down an identifier name to an array of words.
 Mangler.tokenize(string[, from])
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-|**string**|A **string** with the identifier name to break down. If an **array** is passed, it is returned as is.
-|**from**|*Optional.* Defaults to `'auto'`. Explicit case to convert from:<ul><li>`'_'`: snake_case (default)</li><li>`'upper_'`: SNAKE_CASE uppercased</li><li>`'lower_'`: snake_case lowercased</li><li>`'camel'`: camelCase</li><li>`'title'`: TitleCase</li><li>`'path'`: any.path.string[0]</li></ul>
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+|**string**|String<br>Array.String||A **string** with the identifier name to break down. If an **array** is passed, it is returned as is.
+|**from**|String|`'auto'`|Explicit case to convert from:<ul><li>`'_'`: snake_case (default)</li><li>`'upper_'`: SNAKE_CASE uppercased</li><li>`'lower_'`: snake_case lowercased</li><li>`'camel'`: camelCase</li><li>`'title'`: TitleCase</li><li>`'path'`: any.path.string[0]</li></ul>
 
 ### Returns
 

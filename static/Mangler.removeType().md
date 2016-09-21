@@ -4,9 +4,9 @@ Unregisters a custom handler.
 Mangler.removeType(type)
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-|**type**|An object instance or its constructor to remove all handlers for.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+|**type**|Instance<br>Function||An object instance or its constructor to remove all handlers for.
 
 ### Returns
 

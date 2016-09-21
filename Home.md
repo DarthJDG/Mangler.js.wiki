@@ -1,6 +1,6 @@
 # Mangler.js documentation
 
-[Mangler.js](http://codebin.co.uk/projects/mangler-js) is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data, while attempting to keep object references.
+[Mangler.js](http://codebin.co.uk/projects/mangler-js) is a JavaScript library to transform, restructure, query, index and extract parts of your objects and JSON data.
 
 ## Features
 

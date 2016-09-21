@@ -4,10 +4,10 @@ Transforms strings or object property names between snake_case, camelCase and Ti
 Mangler.transform(object[, type])
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-|**object**|String or array of strings to transform. Alternatively an object or array of objects to transform properties of.
-|**options**|*Optional.* An *object* with optional method modifiers, or a *string* to pass as the `to` option.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+|**object**|String<br>Object<br>Array.String<br>Array.Object||String or array of strings to transform. Alternatively an object or array of objects to transform properties of.
+|**options**|Object<br>String||An *object* with optional method modifiers, or a *string* to pass as the `to` option.
 
 ### Returns
 
@@ -15,17 +15,17 @@ Returns the converted object.
 
 ### Options
 
-| Property | Description |
-|----------|-------------|
-|**to**|Defaults to `'_'`. The type of case to convert to:<ul><li>`'_'`: snake_case (default)</li><li>`'upper_'`: SNAKE_CASE uppercased</li><li>`'lower_'`: snake_case lowercased</li><li>`'camel'`: camelCase</li><li>`'title'`: TitleCase</li></ul>
-|**from**|Defaults to `'auto'`. In addition, it can be any of the explicit source formats supported by **[[Mangler.tokenize()]]**.
-|**ignore**|Defaults to empty array. A string or array of strings to ignore and leave as is.
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+|**to**|String|`'_'`|The type of case to convert to:<ul><li>`'_'`: snake_case (default)</li><li>`'upper_'`: SNAKE_CASE uppercased</li><li>`'lower_'`: snake_case lowercased</li><li>`'camel'`: camelCase</li><li>`'title'`: TitleCase</li></ul>
+|**from**|String|`'auto'`|In addition to `'auto'`, it can be any of the explicit source formats supported by **[[Mangler.tokenize()]]**.
+|**ignore**|String<br>Array.String|`[]`|A string or array of strings to ignore and leave as is.
 
 ***
 
 #### Strings and array of strings
 
-If `object` is a **string**, `Mangler.transform()` will converts and returns it by splitting it into tokens via **[[Mangler.tokenize()]]** using the `from` option, then putting them back together using the `to` option. If an **array of strings** is passed, all string are converted and an array is returned.
+If `object` is a **string**, `Mangler.transform()` will convert and return it by splitting it into tokens via **[[Mangler.tokenize()]]** using the `from` option, then putting them back together using the `to` option. If an **array of strings** is passed, all string are converted and an array is returned.
 
 When using the default `auto` option, if there are any underscores in the string, it will be treated as snake case. Otherwise, it will try to find word boundaries by looking at switches between numbers and uppercase and lowercase letters. This means that if you mix camel/title case with underscores, your camel/title case parts will be treated as a single word.
 

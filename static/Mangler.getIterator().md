@@ -4,9 +4,9 @@ Returns the iterator function for an object.
 Mangler.getIterator(object)
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-|**object**|An object instance or its contructor to get the iterator function for.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+|**object**|Instance||An object instance or its contructor to get the iterator function for.
 
 ### Returns
 

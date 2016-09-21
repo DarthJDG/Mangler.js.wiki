@@ -4,14 +4,14 @@ Copies properties from one object to another.
 Mangler.merge(destination, source)
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-|**destination**|The object or array of objects to merge properties of `source` into.
-|**source**|The object or array of objects from which to copy properties.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+|**destination**|Object<br>Array.Object||The object or array of objects to merge properties of `source` into.
+|**source**|Object<br>Array.Object||The object or array of objects from which to copy properties.
 
 ### Returns
 
-Returns a reference to `destination`.
+Returns `destination`.
 
 ***
 
