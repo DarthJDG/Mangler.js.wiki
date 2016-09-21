@@ -11,4 +11,8 @@
   * [[Rename]]
   * [[Inflate and deflate]]
 * [[Type handling]]
+
+* Optional modules
+  * [[Mangler-natives]]
+
 * [[API reference]]

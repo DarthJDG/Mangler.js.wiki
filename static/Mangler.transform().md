@@ -7,7 +7,7 @@ Mangler.transform(object[, type])
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 |**object**|String<br>Object<br>Array.String<br>Array.Object||String or array of strings to transform. Alternatively an object or array of objects to transform properties of.
-|**options**|Object<br>String||An *object* with optional method modifiers, or a *string* to pass as the `to` option.
+|**options**|Object<br>String||An object with optional method modifiers, or a string to pass as the `to` option.
 
 ### Returns
 

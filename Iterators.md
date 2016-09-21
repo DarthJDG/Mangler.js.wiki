@@ -60,7 +60,7 @@ m.each(callback);
 
 ### Other container objects
 
-The list of iterable objects can be expanded by registering custom handler functions. The [Mangler-natives](Mangler-natives) module adds support for native typed arrays. If you want to make your own object instances iterable, read the advanced topic of [Type handling](Type_handling).
+The list of iterable objects can be expanded by registering custom handler functions. The [[Mangler-natives]] module adds support for native typed arrays. If you want to make your own object instances iterable, read the advanced topic of [[Type handling]].
 
 ## Recursive iterator
 
