@@ -4,11 +4,12 @@
 * [[About the documentation]]
 * [[Basics]]
 * [[Iterators]]
-* [[Indices]]
 * [[Cloning and merging]]
-* [[Aggregators]]
-* [[Queries and filters]]
-* Transformations
+* Searching and querying
+  * [[Indexing]]
+  * [[Aggregators]]
+  * [[Searching and testing]]
+* Transforming data
   * [[String transforms]]
   * [[Rename]]
   * [[Inflate and deflate]]
