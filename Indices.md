@@ -65,7 +65,7 @@ Note that the fields can be full paths, and will be resoved by `.getPath()`. It 
 'array[0].property'
 ```
 
-## Generator functions
+## Generator function
 
 You can pass your own callback function if you wish to manually generate the index keys. It will be passed two parameters `(array_index, item)` and has to return a string to use as the index key or `false` to exclude the item. The following example will return the same result as the multi-key example above:
 

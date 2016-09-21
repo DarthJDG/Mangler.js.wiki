@@ -1,4 +1,4 @@
-Another powerful feature of Mangler.js is checking if an object or value satisfies a test expression. A test expression is a javascript object literal with special properties, very similar to and inspired by <a href="http://www.mongodb.org/" target="_blank">MongoDB</a>'s `.find()` method.
+Another powerful feature of Mangler.js is checking if an object or value satisfies a test expression. A test expression is a JavaScript object literal with special properties, very similar to and inspired by <a href="http://www.mongodb.org/" target="_blank">MongoDB</a>'s `.find()` method.
 
 Using test expressions, there are a number of different methods which help you filter and extract parts of your collection, as well as finding the first or last item that passes the test. Here are some quick examples:
 
@@ -49,7 +49,15 @@ m = Mangler(stock).filter({ price: { $lt: 1.00 }, tags: ['seedless'] });
 ```
 
 ## Functions and methods
-Before looking at the test expressions in detail, here is a list of all the functions and methods of the Mangler.js library that can be used for querying and testing. In the following spec, `<value>` is any javascript value, like a string, number, object or array. Test expressions will be marked by `<test>`.
+Before looking at the test expressions in detail, here is a list of all the functions and methods of the Mangler.js library that can be used for querying and testing. The following parameter types will be used in the specification below:
+
+| Type | Description |
+|------|-------------|
+|`<value>`|Any JavaScript value or object, e.g. string, number, object or array
+|`<test>`|Test expression
+|`<iterable>`|Any object that can be iterated by `Mangler.each()`, i.e. object, array and mangler object by default
+|`<integer>`|A whole number
+|`<function>`|A JavaScript function
 
 All functions and methods use `Mangler.test(<value>, <test>)` internally, which returns true if a `<value>` satisfies the `<test>` expression.
 
@@ -73,7 +81,7 @@ A `<test>` expression can be one of the following:
  - A **regular expression**, which evaluates to true if it matches the tested string. `Mangler.test('hello', /^h/)` returns true.
  - An **object literal with special properties**. All properties are evaluated with an implied `and` logical relationship.
  - An **array** is interpreted as an implied **$all** operator.
- - A **function** is interpreted as an implied <b>$where</b> operator.
+ - A **function** is interpreted as an implied **$where** operator.
 
 Here's a complete list of the valid properties of a test object:
 
@@ -81,22 +89,23 @@ Here's a complete list of the valid properties of a test object:
 	- You can also use any comparison operator directly as a property name, e.g. `'<'`. Note that this is the only way to use the non-strict operators `'=='` and `'!='`. Use it as `{ '==': <value> }`
  - **$or** is true if any test expression in the passed array evaluates to true. `{ $or: [<test>, <test>, ...] }`
  - **$all** is true if the tested array contains all values passed. `{ $all: [<value>, <value>, ...] }`
- - **$size** is true if the tested array has matching length. `{ $size: <value> }`
+ - **$size** is true if the tested array has matching length. `{ $size: <integer> }`
  - **$elemMatch** is true if any item in the tested array satisfies the test expression. `{ $elemMatch: <test> }`
- - **$in** is true if the tested array contains at least one passed value. If tested against a single value, it's true if value is in the passed array. `{ $in: [ <value>, <value>, ...] }`
+ - **$in** is true if the tested array contains at least one passed value. If tested against a single value, it's true if value is in the passed array. `{ $in: [<value>, <value>, ...] }`
  - **$not** is the logical opposite of the passed test expression. `{ $not: <test> }`
- - **$nin** is shorthand for `{ $not: { $in: [ <value>, <value>, ...] } }`
+ - **$nin** is shorthand for `{ $not: { $in: [<value>, <value>, ...] } }`
  - **$nor** is shorthand for `{ $not: { $or: [<test>, <test>, ...] } }`
  - **$exists** evaluates to the value passed if the tested value is not undefined. `{ $exists: true/false }`
- - **$type** checks the type with `Mangler.compareType()`.
+ - **$type** checks the type with `Mangler.compareType()`. `{ $type: <value> }`
  - **$mod** is true if `value % divisor === remainder`. Use as `{ $mod: [divisor, remainder] }`
- - **$where** evaluates to the return value of the passed function, called with the tested value as parameter. `{ $where: function }`
- - **All other property names** will be interpreted as either a named property on the tested object, or a path into the tested object. It will be evaluated using `.getPath()`, then tested. Use it as `{ property: <test> }` or `{ 'path': <test> }`
+ - **$where** evaluates to the return value of the passed function, called with the tested value as parameter. `{ $where: <function> }`
+ - **$aggregate** passes the current value to `Mangler.aggregate()` and checks the result against a test expression. `{ $aggregate: [aggregator, <test>] }` or `{ $aggregate: [aggregator, options, <test>] }`
+ - **All other property names** will be interpreted as either a named property on the tested object, or a path into the tested object. It will be evaluated using `.getPath()`, then tested. Use it as `{ property: <test> }` or `{ 'path.to.value': <test> }`
 
-<h2>Properties and paths</h2>
-`Mangler.get(<object>, <string/number>)` gets a single named property or array item from `<object>`.
+## Properties and paths
+`Mangler.get(object, key)` gets a single named property or array item from `object`.
 
-`Mangler.getPath(<object>, <path>)` splits the `<path>` parameter to tokens and recursively calls `Mangler.get()` on `<object>`.
+`Mangler.getPath(object, path)` splits the `path` parameter to tokens and recursively calls `Mangler.get()` on `object`.
 
 ``` js
 data = {

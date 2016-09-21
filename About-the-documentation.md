@@ -25,7 +25,6 @@ The following variable types are used throughout this documentation:
 |**Instance**|an object instance, can be Object, Array or any object created by the `new` keyword
 |**Function**|a JavaScript function
 |**RegExp**|a regular expression object for matching strings
-|**Value**|any primitive JavaScript value, i.e. numbers, strings, boolean values
 |**Any**|literally anything
 
 ### Mangler.js specific

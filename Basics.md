@@ -1,12 +1,12 @@
-The library will register the `Mangler` global. It is an object that contains the library's **utility functions**. It also doubles as the `Mangler()` function, which creates and returns a `<mangler>` object instance.
+The library will register the `Mangler` global. It is an object that contains the library's **utility functions**. It also doubles as the `Mangler()` function, which creates and returns a mangler object instance.
 
-The `<mangler>` object is mostly just an item container which stores data in its `.items[]` array property. It is a standard javascript array that is publicly accessible and can be manipulated directly if needed. Most **mangler object methods** are just wrappers around the **utility functions** using `.items[]` as input and/or output. Many methods return a reference to the mangler object itself for conveniently chaining multiple operations on the same set of data.
+The mangler object is mostly just an item container which stores data in its `.items[]` array property. It is a standard JavaScript array that is publicly accessible and can be manipulated directly if needed. Most **mangler object methods** are just wrappers around the **utility functions** using `.items[]` as input and/or output. Many methods return a reference to the mangler object itself for conveniently chaining multiple operations on the same set of data.
 
 The next sections will cover the functions and methods, this section simply explains how to use the mangler object as a data container.
 
 ## Adding items
 
-Calling `Mangler()` without a parameter will return an empty `<mangler>` object, which you can put items into via the `.add()` and `.push()` methods. The only difference between them is when called with array parameters, `.add()` will add all items in the arrays separately, while `.push()` will add the arrays themselves.
+Calling `Mangler()` without a parameter will return an empty mangler object, which you can put items into via the `.add()` and `.push()` methods. The only difference between them is when called with array parameters, `.add()` will add all items in the arrays separately, while `.push()` will add the arrays themselves.
 
 ``` js
 data1 = ['A', 'B', 'C'];

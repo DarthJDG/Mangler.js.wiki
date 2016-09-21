@@ -4,8 +4,8 @@
 * [[Iterators]]
 * [[Indices]]
 * [[Cloning and merging]]
-* [[Queries and filters]]
 * [[Aggregators]]
+* [[Queries and filters]]
 * Transformations
   * [[String transforms]]
   * [[Rename]]

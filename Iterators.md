@@ -1,6 +1,6 @@
 ## Standard iterator
 
-You can use the `.each()` utility function to call a callback function for each element of an `<iterable>`. Built-in iterables are `<array>`, `<object>` and `<mangler>` instances. You can break the iteration by returning `false` from the callback function. The callback function has the following signature:
+You can use the `.each()` utility function to call a callback function for each element of an iterable object. Built-in iterables are arrays, objects and mangler objects. You can break the iteration by returning `false` from the callback function. The callback function has the following signature:
 
 ``` js
 function(key, value)
@@ -60,7 +60,7 @@ m.each(callback);
 
 ### Other container objects
 
-The list of `<iterable>` objects can be expanded by registering custom handler functions. The [Mangler-natives](Mangler-natives) module adds support for native typed arrays. If you want to make your own object instances iterable, read the advanced topic of [Type handling](Type_handling).
+The list of iterable objects can be expanded by registering custom handler functions. The [Mangler-natives](Mangler-natives) module adds support for native typed arrays. If you want to make your own object instances iterable, read the advanced topic of [Type handling](Type_handling).
 
 ## Recursive iterator
 
@@ -72,7 +72,7 @@ Mangler.explore(iterable, callback[, state])
 
  - `iterable` is the root object to start from
  - `callback` is the function to call for all values found
- - `state` is an optional `<object>` to initialise the callback's parameter
+ - `state` is an optional object to initialise the callback's parameter
  
 Callback signature:
 
@@ -80,13 +80,13 @@ Callback signature:
 function(key, value[, state])
 ```
 
- - `key` and `value` is the same as the standard iterator's
- - `state` is an `<object>` containing information about the current step:
+ - `key` and `value` are the same as the standard iterator's
+ - `state` is an object containing information about the current step:
    - `state.$path` is a string describing the `value`'s path from the root
    - `state.$parent` is the parent object containing the `key/value` pair
    - `state.$parentPath` is a string with the parent's path from the root
 
-Given the following code...
+Given the following code:
  
 ``` js
 data = [
