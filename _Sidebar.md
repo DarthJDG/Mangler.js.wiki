@@ -1,3 +1,5 @@
+### Learning Mangler.js
+
 * [[Getting started|Home]]
 * [[About the documentation]]
 * [[Basics]]
@@ -12,7 +14,10 @@
   * [[Inflate and deflate]]
 * [[Type handling]]
 
-* Optional modules
-  * [[Mangler-natives]]
+### Optional Modules
+
+* [[Mangler-natives]]
+
+### Reference
 
 * [[API reference]]
