@@ -1,10 +1,11 @@
 ### Learning Mangler.js
 
-* [[Getting started|Home]]
+* [[Home]]
 * [[About the documentation]]
-* [[Basics]]
-* [[Iterators]]
-* [[Cloning and merging]]
+* Getting started
+  * [[Basics]]
+  * [[Iterators]]
+  * [[Cloning and merging]]
 * Searching and querying
   * [[Indexing]]
   * [[Aggregators]]
@@ -13,7 +14,8 @@
   * [[String transforms]]
   * [[Rename]]
   * [[Inflate and deflate]]
-* [[Type handling]]
+* Advanced
+  * [[Type handling]]
 
 ### Optional Modules
 
