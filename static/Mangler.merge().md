@@ -1,4 +1,4 @@
-Copies properties from one object to another.
+Copies properties from one object to another. Also works with arrays of objects.
 
 ``` js
 Mangler.merge(destination, source)

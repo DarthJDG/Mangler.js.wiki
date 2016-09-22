@@ -30,11 +30,11 @@
 |[[.findOne()]]|Returns a new mangler object with the first item that passes the test.
 |[[.first()]]|Returns the first item that passes the test.
 |[[.get()]]|Returns the item with the given index.
-|[[.index()]]|Builds a lookup object from the items array, using an object properties or a custom key generator.
+|[[.index()]]|Builds a lookup object from the items array, using object properties or a custom key generator.
 |[[.inflate()]]|Turns flat objects into nested objects and arrays.
 |[[.last()]]|Returns the last item that passes the test.
 |[[.limit()]]|Truncates the items array to a certain number of items.
-|[[.merge()]]|Copies properties of an object into another. Also works with arrays of objects.
+|[[.merge()]]|Copies properties of an object into all items. It can also merge arrays of objects.
 |[[.push()]]|Adds items to the mangler object.
 |[[.remove()]]|Removes an item.
 |[[.rename()]]|Renames matching strings in arrays or object property names.
@@ -58,14 +58,14 @@
 |[[Mangler.first()]]|Returns the first object that passes the test.
 |[[Mangler.get()]]|Reads an object's item by index or key.
 |[[Mangler.getPath()]]|Reads a nested object's item by a path string of keys and indices.
-|[[Mangler.index()]]|Builds a lookup object using an object property or a custom key generator.
+|[[Mangler.index()]]|Builds a lookup object using object properties or a custom key generator.
 |[[Mangler.inflate()]]|Turns a flat object into nested objects and arrays.
 |[[Mangler.isArray()]]|Checks if parameter is an array.
 |[[Mangler.isEmpty()]]|Checks if parameter is empty. Works with undefined, null, empty string and iterable objects.
 |[[Mangler.isMangler()]]|Checks if parameter is a mangler object.
 |[[Mangler.isObject()]]|Checks if parameter is an object literal.
 |[[Mangler.last()]]|Returns the last object that passes the test.
-|[[Mangler.merge()]]|Copies properties from one object to another.
+|[[Mangler.merge()]]|Copies properties from one object to another. Also works with arrays of objects.
 |[[Mangler.rename()]]|Renames matching strings in arrays or object property names.
 |[[Mangler.test()]]|Checks if the parameter passes a test.
 |[[Mangler.tokenize()]]|Break down an identifier name to an array of words.

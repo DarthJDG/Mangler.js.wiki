@@ -1,7 +1,7 @@
 Transforms strings or object property names between snake_case, camelCase and TitleCase.
 
 ``` js
-Mangler.transform(object[, type])
+Mangler.transform(object[, options])
 ```
 
 | Parameter | Type | Default | Description |
