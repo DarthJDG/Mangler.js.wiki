@@ -59,7 +59,7 @@ Before looking at the test expressions in detail, here is a list of all the func
 |`<integer>`|A whole number
 |`<function>`|A JavaScript function
 
-All functions and methods use `Mangler.test(<value>, <test>)` internally, which returns true if a `<value>` satisfies the `<test>` expression.
+Many functions and methods below use `Mangler.test(<value>, <test>)` internally, which returns true if a `<value>` satisfies the `<test>` expression.
 
 Utility functions for testing items contained in **any iterable object**, such as arrays:
  - `Mangler.find(<iterable>, <test>)` returns an array of all items in `<iterable>` that passes the `<test>`.

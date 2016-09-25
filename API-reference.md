@@ -55,7 +55,7 @@
 |[[Mangler.filter()]]|Removes all array items or object properties that do not pass the test.
 |[[Mangler.find()]]|Returns an array of objects that pass the test.
 |[[Mangler.findOne()]]|Returns the first object that passes the test.
-|[[Mangler.first()]]|Returns the first object that passes the test.
+|[[Mangler.first()]]|Returns the first item of an iterable that passes the test.
 |[[Mangler.get()]]|Reads an object's item by index or key.
 |[[Mangler.getPath()]]|Reads a nested object's item by a path string of keys and indices.
 |[[Mangler.index()]]|Builds a lookup object using object properties or a custom key generator.
@@ -64,7 +64,7 @@
 |[[Mangler.isEmpty()]]|Checks if parameter is empty. Works with undefined, null, empty string and iterable objects.
 |[[Mangler.isMangler()]]|Checks if parameter is a mangler object.
 |[[Mangler.isObject()]]|Checks if parameter is an object literal.
-|[[Mangler.last()]]|Returns the last object that passes the test.
+|[[Mangler.last()]]|Returns the last item of an iterable that passes the test.
 |[[Mangler.merge()]]|Copies properties from one object to another. Also works with arrays of objects.
 |[[Mangler.rename()]]|Renames matching strings in arrays or object property names.
 |[[Mangler.test()]]|Checks if the parameter passes a test.
