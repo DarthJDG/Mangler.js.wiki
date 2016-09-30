@@ -54,7 +54,7 @@
 |[[Mangler.extract()]]|Extract parts of your data with path filters.
 |[[Mangler.filter()]]|Removes all array items or object properties that do not pass the test.
 |[[Mangler.find()]]|Returns an array of objects that pass the test.
-|[[Mangler.findOne()]]|Returns the first object that passes the test.
+|[[Mangler.findOne()]]|Returns the first item of an iterable that passes the test.
 |[[Mangler.first()]]|Returns the first item of an iterable that passes the test.
 |[[Mangler.get()]]|Reads an object's item by index or key.
 |[[Mangler.getPath()]]|Reads a nested object's item by a path string of keys and indices.
