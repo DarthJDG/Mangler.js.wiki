@@ -32,7 +32,7 @@ Mangler.compareType({}, Object);
 Mangler.compareType([], Array);
 ```
 
-Comparing two function returns `false`:
+Comparing two functions returns `false`:
 
 ``` js
 Mangler.compareType(function(){}, function(){});

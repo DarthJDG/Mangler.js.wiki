@@ -7,7 +7,7 @@ Mangler.rename(object, dictionary)
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 |**object**|String<br>Array.String<br>Object<br>Array.Object||The value, object or array to rename.
-|**dictionary**|Object||Dictionary of strings to rename.
+|**dictionary**|Object||Dictionary of strings to replace.
 
 ### Returns
 
