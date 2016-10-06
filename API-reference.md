@@ -37,7 +37,7 @@
 |[[.merge()]]|Copies properties of an object into all items. It can also merge arrays of objects.
 |[[.push()]]|Adds items to the mangler object.
 |[[.remove()]]|Removes an item.
-|[[.rename()]]|Renames matching strings in arrays or object property names.
+|[[.rename()]]|Renames matching strings or object property names.
 |[[.test()]]|Checks if any of the items pass the test.
 |[[.transform()]]|Transforms all items' property names between snake_case, camelCase and TitleCase.
 
@@ -47,7 +47,7 @@
 |----------|-------------|
 |[[Mangler.aggregate()]]|Processes items in a loop and returns a single or grouped result.
 |[[Mangler.clone()]]|Create a deep copy of an object or array.
-|[[Mangler.compareType()]]|Checks if two objects have the same type. Also works with constructors.
+|[[Mangler.compareType()]]|Checks if two values have the same type. Also works with constructors.
 |[[Mangler.deflate()]]|Turns nested objects and arrays into a flat object.
 |[[Mangler.each()]]|Iterate through items of an object or array, calling a function for each element.
 |[[Mangler.explore()]]|Traverses all nested objects and arrays, calling a function for each key/value pair.
