@@ -1,7 +1,7 @@
 Returns the last item of an iterable that passes the test.
 
 ``` js
-.last(test)
+Mangler.last(collection[, test])
 ```
 
 | Parameter | Type | Default | Description |

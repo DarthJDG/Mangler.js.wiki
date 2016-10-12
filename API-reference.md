@@ -21,8 +21,8 @@
 |[[.copy()]]|Copies all items into a new mangler object and returns it.
 |[[.deflate()]]|Turns nested objects and arrays into flat objects.
 |[[.each()]]|Iterates through all items.
-|[[.end()]]|Loads a previous mangler object from the chain, before the last `find`, `findOne` or `explore` call.
-|[[.endAll()]]|Loads the mangler object from the top of the chain.
+|[[.end()]]|Loads a previous mangler object from the chain, before the last `find`, `findOne` or `extract` call.
+|[[.endAll()]]|Loads the mangler object from the top of the chain, before the first `find`, `findOne` or `extract` call.
 |[[.explore()]]|Traverses all nested objects and arrays in the items array, calling a function for each key/value pair.
 |[[.extract()]]|Extracts parts of items with path filters and returns a new mangler object with the result.
 |[[.filter()]]|Removes all items that do not pass the test.

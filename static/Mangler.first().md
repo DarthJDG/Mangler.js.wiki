@@ -1,7 +1,7 @@
 Returns the first item of an iterable that passes the test.
 
 ``` js
-.first(collection, test)
+Mangler.first(collection[, test])
 ```
 
 | Parameter | Type | Default | Description |

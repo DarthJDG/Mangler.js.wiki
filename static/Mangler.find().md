@@ -1,7 +1,7 @@
 Returns an array of objects that pass the test.
 
 ``` js
-.find(collection, test)
+Mangler.find(collection[, test])
 ```
 
 | Parameter | Type | Default | Description |
