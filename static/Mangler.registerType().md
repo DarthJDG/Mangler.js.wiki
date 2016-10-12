@@ -24,7 +24,7 @@ Mangler.registerType(type, options)
 
 ***
 
-By default Mangler.js can only recognise primitive javascript object types. While it is enough to handle object literals and JSON data, it's quite limiting when it comes to typed objects. By registering handler functions for other object types, you can teach Mangler.js what to do when it encounters certain object instances.
+By default Mangler.js can only recognise primitive JavaScript object types. While it is enough to handle object literals and JSON data, it's quite limiting when it comes to typed objects. By registering handler functions for other object types, you can teach Mangler.js what to do when it encounters certain object instances.
 
 If you're only using JSON data, simple arrays, object literals, mangler objects and `Date` objects, you don't need to do anything as Mangler.js has built-in support for them.
 

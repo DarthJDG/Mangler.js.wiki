@@ -32,6 +32,6 @@ clone.firstname = 'Fred';
 
 By default, Mangler.js can only clone simple arrays, object literals, mangler objects and `Date` objects. If it encounters an object instance of a type that it doesn't recognise, its reference will be passed to the clone as is, pointing to the original object.
 
-To add cloning support for all native javascript objects and typed arrays, see the **[[Mangler-natives]]** module.
+To add cloning support for all native JavaScript objects and typed arrays, see the **[[Mangler-natives]]** module.
 
 To teach Mangler.js how to clone other objects, you can register handler functions for other object types. See **[[Mangler.registerType()]]** for more details.

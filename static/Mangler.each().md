@@ -41,4 +41,4 @@ Mangler.each(['A', 'B', 'C', 'D', 'E'], function(i, item) {
 
 Mangler.js can be extended to be able to iterate through any kind of object, including your own. To see how to register your own object types and how it affects other Mangler.js methods, see **[[Mangler.registerType()]]**.
 
-By default javascript **typed arrays** are treated as single non-iterable objects. To enable iterating through native typed arrays, see the **[[Mangler-natives]]** module.
+By default JavaScript **typed arrays** are treated as single non-iterable objects. To enable iterating through native typed arrays, see the **[[Mangler-natives]]** module.
