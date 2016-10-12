@@ -57,7 +57,7 @@ Here's a complete list of the valid properties of a test object:
 
 #### Examples
 
-To see usage examples, have a look at the Mangler.js functions and methods that use test expressions as a main feature:
+To see usage examples, see **[[Searching and testing]]** or have a look at the Mangler.js functions and methods that use test expressions as a main feature:
  * **[[Mangler.find()]]**
  * **[[Mangler.findOne()]]**
  * **[[Mangler.first()]]**

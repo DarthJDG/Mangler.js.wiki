@@ -15,7 +15,9 @@ Returns the first item that passes the test.
 
 ***
 
-If called without a `test` parameter, it returns the first item of the `collection` iterable, which could be an object, array or mangler object by default. Please note that even though an object is iterable, it is not guaranteed that its properties will be evaluated in any particular order.
+If called without a `test` parameter, it returns the first item of the `collection`.
+
+The `collection` iterable could be an object, array or mangler object by default. Please note that even though a JavaScript object is iterable, it is not guaranteed that its properties will be evaluated in any particular order.
 
 For more information on test expressions, see **[[Mangler.test()]]**.
 
