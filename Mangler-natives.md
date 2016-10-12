@@ -16,7 +16,7 @@ Adds iterator, clone and get:
  * Uint32Array
  * Uint8ClampedArray
 
-## Boxed primitived
+## Boxed primitives
 
 Adds clone:
 
