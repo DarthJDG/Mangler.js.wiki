@@ -50,3 +50,38 @@ Mangler.tokenize(string, from)
 
  - `string` is the source string to break into tokens
  - `from` is the optional source transformation, defaults to `'auto'`
+
+## Rename
+
+The `.rename()` function changes strings or object property names using a dictionary. If you pass a string, it returns the corresponding entry in the dictionary, or the original string if not found. If you pass an object, it renames the matching object properties from the dictionary and returns the object. If you pass an array, it renames all elements and returns the processed array as result.
+
+The dictionary is a simple JavaScript object containing the string pairs to change.
+
+``` js
+array = ['one', 'two', 'three'];
+
+object = {
+	one: 1,
+	two: 2,
+	three: 3
+};
+
+dict = {
+	'one' : 'ONE',
+	'two' : 'five'
+};
+
+Mangler.rename(array, dict);
+/*
+	array = ['ONE', 'five', 'three']
+*/
+
+Mangler.rename(object, dict);
+/*
+	object = {
+		ONE: 1,
+		five: 2,
+		three: 3
+	}
+*/
+```

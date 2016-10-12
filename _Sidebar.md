@@ -11,9 +11,8 @@
   * [[Aggregators]]
   * [[Searching and testing]]
 * Transforming data
-  * [[String transforms]]
-  * [[Rename]]
-  * [[Inflate and deflate]]
+  * [[String transformations]]
+  * [[Object transformations]]
 * Advanced
   * [[Type handling]]
 
