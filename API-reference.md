@@ -36,7 +36,8 @@
 |[[.limit()]]|Truncates the items array to a certain number of items.
 |[[.merge()]]|Copies properties of an object into all items. It can also merge arrays of objects.
 |[[.push()]]|Adds items to the mangler object.
-|[[.remove()]]|Removes an item.
+|[[.remove()]]|Remove items by index or test expression.
+|[[.removeItem()]]|Removes an item.
 |[[.rename()]]|Renames matching strings or object property names.
 |[[.test()]]|Checks if any of the items pass the test.
 |[[.transform()]]|Transforms all items' property names between snake_case, camelCase and TitleCase.

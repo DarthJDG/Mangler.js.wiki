@@ -34,13 +34,16 @@ item = m.items[1];
 
 ## Removing items
 
-You can remove all items from the mangler object with the `.clear()` method, or truncate the array using `.limit()`. To remove a single item by value or reference, use `.remove()`.
+You can remove all items from the mangler object with the `.clear()` method, or truncate the array using `.limit()`. To remove a single item by index or value, use `.remove()` or `.removeItem()` respectively.
 
 ``` js
-m = Mangler(['A', 'B', 'C', 'D']);
+m = Mangler(['A', 'B', 'C', 'D', 'E']);
+
+// Remove the fifth item, leaving: ['A', 'B', 'C', 'D']
+m.remove(4);
 
 // Remove 'B' from the array, leaving: ['A', 'C', 'D']
-m.remove('B');
+m.removeItem('B');
 
 // Limit to 2 items: ['A', 'C']
 m.limit(2);
