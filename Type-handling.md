@@ -15,7 +15,7 @@ function Matrix(rows, cols) {
 	this.length = rows;
 	this.rows = rows;
 	this.cols = cols;
-	
+
 	for(var r = 0; r < rows; r++) {
 		this[r] = [];
 		for(var c = 0; c < cols; c++) {
@@ -39,7 +39,7 @@ Mangler.registerType(Matrix, {
 		}
 		return m2;
 	},
-	
+
 	get: function(m, key) {
 		if(key === 'size') {
 			return m.rows * m.cols;
@@ -47,7 +47,7 @@ Mangler.registerType(Matrix, {
 			return m[key];
 		}
 	},
-	
+
 	each: function(m, callback) {
 		for(var r = 0; r < m.rows; r++) {
 			if(callback(r, m[r]) === false) return;
@@ -120,9 +120,9 @@ Mangler.registerType(Matrix, {
 		}
 		return m2;
 	},
-	
+
 	get: 'array',
-	
+
 	each: 'array'
 
 });

@@ -29,7 +29,7 @@ To use this library, all you need to do is download `mangler.js` from the reposi
 </body>
 </html>
 ```
-	
+
 ## Example
 
 Here's a quick example of what you can do with the library:

@@ -142,7 +142,7 @@ groupHandler = {
 itemHandler = {
 	each: function(obj, callback) {
 		var ret, i = 0;
-		
+
 		Mangler.each(obj.groups, function(groupName, itemsArray) {
 			Mangler.each(itemsArray, function(key, item) {
 				// Bubble up return value to stop if needed

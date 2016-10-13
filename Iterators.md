@@ -73,7 +73,7 @@ Mangler.explore(iterable, callback[, state])
  - `iterable` is the root object to start from
  - `callback` is the function to call for all values found
  - `state` is an optional object to initialise the callback's parameter
- 
+
 Callback signature:
 
 ``` js
@@ -87,7 +87,7 @@ function(key, value[, state])
    - `state.$parentPath` is a string with the parent's path from the root
 
 Given the following code:
- 
+
 ``` js
 data = [
 	{

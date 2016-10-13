@@ -24,7 +24,7 @@ In any case, iteration can be stopped from the `callback` function by returning 
 ``` js
 Mangler.each(['A', 'B', 'C', 'D', 'E'], function(i, item) {
 	console.log(i + ': ' + item);
-	
+
 	if(item === 'C') return false;
 });
 
